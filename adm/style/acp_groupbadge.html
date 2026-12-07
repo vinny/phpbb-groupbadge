@@ -1,0 +1,205 @@
+{% include 'overall_header.html' %}
+
+{% INCLUDECSS '@vinny_groupbadge/acp_groupbadge.css' %}
+
+<a id="maincontent"></a>
+
+{% if S_EDIT_MODE %}
+	<a href="{{ U_BACK }}" class="groupbadge-acp-back">&laquo; {{ lang('BACK') }}</a>
+
+	<h1>{{ lang('ACP_GROUPBADGE_EDIT_TITLE', GROUP_NAME) }}</h1>
+	<p>{{ lang('ACP_GROUPBADGE_EDIT_EXPLAIN') }}</p>
+
+	{% if S_ERROR %}
+		<div class="errorbox">
+			<h3>{{ lang('WARNING') }}</h3>
+			<p>{{ ERROR_MSG }}</p>
+		</div>
+	{% endif %}
+
+	<fieldset class="groupbadge-acp-preview-box">
+		<legend>{{ lang('ACP_GROUPBADGE_PREVIEW') }}</legend>
+		<div class="groupbadge-acp-preview-stage"
+			data-group-color="{{ GROUP_COLOR }}"
+			data-images-base="{{ IMAGES_BASE_URL }}">
+			<span id="groupbadge-live-preview" class="groupbadge-acp-badge"
+				style="background-color: {{ S_USE_GROUP_COLOR ? GROUP_COLOR : BG_COLOR }}; color: {{ TEXT_COLOR }}; border-radius: {{ BORDER_RADIUS }};{% if FONT_FAMILY %} font-family: {{ FONT_FAMILY }};{% endif %}">
+				<span id="groupbadge-preview-icon" class="groupbadge-acp-icon">
+					{% if ICON_TYPE == 'fa' and ICON_VALUE_FA %}
+						<i class="icon {{ ICON_VALUE_FA }} fa-fw" aria-hidden="true"></i>
+					{% elseif ICON_TYPE == 'image' and ICON_IMAGE_URL %}
+						<img src="{{ ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">
+					{% endif %}
+				</span>
+				<span id="groupbadge-preview-text">{{ BADGE_TEXT ?: GROUP_NAME }}</span>
+			</span>
+		</div>
+	</fieldset>
+
+	<form id="acp_groupbadge_edit" method="post" action="{{ U_ACTION }}" enctype="multipart/form-data">
+		<fieldset>
+			<legend>{{ lang('ACP_GROUPBADGE_SETTINGS') }}</legend>
+
+			<dl>
+				<dt><label for="badge_text">{{ lang('ACP_GROUPBADGE_BADGE_TEXT') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_BADGE_TEXT_EXPLAIN') }}</span></dt>
+				<dd><input type="text" id="badge_text" name="badge_text" value="{{ BADGE_TEXT }}" maxlength="100" required class="inputbox medium"></dd>
+			</dl>
+
+			<dl>
+				<dt><label for="enabled_yes">{{ lang('ACP_GROUPBADGE_ENABLE') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_ENABLE_EXPLAIN') }}</span></dt>
+				<dd>
+					<label><input type="radio" class="radio" id="enabled_yes" name="enabled" value="1"{% if S_ENABLED %} checked{% endif %}> {{ lang('YES') }}</label>
+					<label><input type="radio" class="radio" id="enabled_no" name="enabled" value="0"{% if not S_ENABLED %} checked{% endif %}> {{ lang('NO') }}</label>
+				</dd>
+			</dl>
+
+			<dl>
+				<dt><label for="icon_type">{{ lang('ACP_GROUPBADGE_ICON_TYPE') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_ICON_TYPE_EXPLAIN') }}</span></dt>
+				<dd>
+					<select id="icon_type" name="icon_type">
+						<option value="none"{% if ICON_TYPE == 'none' %} selected{% endif %}>{{ lang('ACP_GROUPBADGE_ICON_NONE') }}</option>
+						<option value="fa"{% if ICON_TYPE == 'fa' %} selected{% endif %}>{{ lang('ACP_GROUPBADGE_ICON_FA') }}</option>
+						<option value="image"{% if ICON_TYPE == 'image' %} selected{% endif %}>{{ lang('ACP_GROUPBADGE_ICON_IMAGE') }}</option>
+					</select>
+				</dd>
+			</dl>
+
+			<dl class="groupbadge-acp-field-fa{% if ICON_TYPE != 'fa' %} groupbadge-acp-hidden{% endif %}">
+				<dt><label for="icon_value_fa">{{ lang('ACP_GROUPBADGE_FA_CLASS') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_FA_CLASS_EXPLAIN') }}</span></dt>
+				<dd><input type="text" id="icon_value_fa" name="icon_value_fa" value="{{ ICON_VALUE_FA }}" maxlength="255" placeholder="fa-shield" class="inputbox medium"></dd>
+			</dl>
+
+			<dl class="groupbadge-acp-field-image{% if ICON_TYPE != 'image' %} groupbadge-acp-hidden{% endif %}">
+				<dt><label for="icon_value_image">{{ lang('ACP_GROUPBADGE_IMAGE_SELECT') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_IMAGE_SELECT_EXPLAIN') }}</span></dt>
+				<dd>
+					<select id="icon_value_image" name="icon_value_image">
+						<option value="">{{ lang('ACP_GROUPBADGE_IMAGE_NONE') }}</option>
+						{% for img in loops.images %}
+							<option value="{{ img.FILENAME }}"{% if img.SELECTED %} selected{% endif %}>{{ img.FILENAME }}</option>
+						{% endfor %}
+					</select>
+				</dd>
+			</dl>
+
+			<dl class="groupbadge-acp-field-image{% if ICON_TYPE != 'image' %} groupbadge-acp-hidden{% endif %}">
+				<dt><label for="badge_image">{{ lang('ACP_GROUPBADGE_IMAGE_UPLOAD') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_IMAGE_UPLOAD_EXPLAIN') }}</span></dt>
+				<dd><input type="file" id="badge_image" name="badge_image" accept="image/gif,image/jpeg,image/png,image/webp"></dd>
+			</dl>
+
+			<dl>
+				<dt><label for="use_group_color">{{ lang('ACP_GROUPBADGE_USE_GROUP_COLOR') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_USE_GROUP_COLOR_EXPLAIN', GROUP_COLOR) }}</span></dt>
+				<dd>
+					<label>
+						<input type="checkbox" class="radio" id="use_group_color" name="use_group_color" value="1"{% if S_USE_GROUP_COLOR %} checked{% endif %}>
+						{{ lang('YES') }}
+					</label>
+				</dd>
+			</dl>
+
+			<dl class="groupbadge-acp-field-bgcolor{% if S_USE_GROUP_COLOR %} groupbadge-acp-hidden{% endif %}">
+				<dt><label for="bg_color">{{ lang('ACP_GROUPBADGE_BG_COLOR') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_BG_COLOR_EXPLAIN') }}</span></dt>
+				<dd>
+					<input type="color" id="bg_color_picker" value="{{ BG_COLOR }}" class="groupbadge-acp-color-picker">
+					<input type="text" id="bg_color" name="bg_color" value="{{ BG_COLOR }}" maxlength="7" class="inputbox autowidth" size="10">
+				</dd>
+			</dl>
+
+			<dl>
+				<dt><label for="text_color">{{ lang('ACP_GROUPBADGE_TEXT_COLOR') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_TEXT_COLOR_EXPLAIN') }}</span></dt>
+				<dd>
+					<input type="color" id="text_color_picker" value="{{ TEXT_COLOR }}" class="groupbadge-acp-color-picker">
+					<input type="text" id="text_color" name="text_color" value="{{ TEXT_COLOR }}" maxlength="7" class="inputbox autowidth" size="10">
+				</dd>
+			</dl>
+
+			<dl>
+				<dt><label for="font_family">{{ lang('ACP_GROUPBADGE_FONT_FAMILY') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_FONT_FAMILY_EXPLAIN') }}</span></dt>
+				<dd>
+					<input type="text" id="font_family" name="font_family" value="{{ FONT_FAMILY }}" maxlength="100" list="groupbadge_font_list" class="inputbox medium">
+					<datalist id="groupbadge_font_list">
+						<option value="Arial, sans-serif">
+						<option value="Verdana, sans-serif">
+						<option value="Tahoma, sans-serif">
+						<option value="Trebuchet MS, sans-serif">
+						<option value="Georgia, serif">
+						<option value="Courier New, monospace">
+					</datalist>
+				</dd>
+			</dl>
+
+			<dl>
+				<dt><label for="border_radius">{{ lang('ACP_GROUPBADGE_BORDER_RADIUS') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_BORDER_RADIUS_EXPLAIN') }}</span></dt>
+				<dd><input type="text" id="border_radius" name="border_radius" value="{{ BORDER_RADIUS }}" maxlength="20" class="inputbox autowidth" size="15"></dd>
+			</dl>
+
+			<p class="submit-buttons">
+				<input class="button1" type="submit" id="submit" name="submit" value="{{ lang('SUBMIT') }}">&nbsp;
+				<a href="{{ U_BACK }}" class="button2">{{ lang('CANCEL') }}</a>
+			</p>
+
+			{{ S_FORM_TOKEN }}
+		</fieldset>
+	</form>
+
+	{% INCLUDEJS '@vinny_groupbadge/acp_groupbadge.js' %}
+{% else %}
+	<h1>{{ lang('ACP_GROUPBADGE_TITLE') }}</h1>
+	<p>{{ lang('ACP_GROUPBADGE_EXPLAIN') }}</p>
+
+	<table class="table1 zebra-table groupbadge-acp-table">
+		<thead>
+			<tr>
+				<th>{{ lang('ACP_GROUPBADGE_GROUP') }}</th>
+				<th>{{ lang('ACP_GROUPBADGE_PREVIEW') }}</th>
+				<th>{{ lang('ACP_GROUPBADGE_STATUS') }}</th>
+				<th class="groupbadge-acp-actions-col">{{ lang('ACP_GROUPBADGE_ACTIONS') }}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for group in loops.groups %}
+				<tr>
+					<td>
+						<strong style="color: {{ group.GROUP_COLOR }};">{{ group.GROUP_NAME }}</strong>
+					</td>
+					<td>
+						{% if group.S_CONFIGURED %}
+							<span class="groupbadge-acp-badge"
+								style="background-color: {{ group.BG_COLOR }}; color: {{ group.TEXT_COLOR }}; border-radius: {{ group.BORDER_RADIUS }};{% if group.FONT_FAMILY %} font-family: {{ group.FONT_FAMILY }};{% endif %}">
+								{% if group.ICON_TYPE == 'fa' and group.ICON_VALUE %}
+									<i class="icon {{ group.ICON_VALUE }} fa-fw" aria-hidden="true"></i>
+								{% elseif group.ICON_TYPE == 'image' and group.ICON_IMAGE_URL %}
+									<img src="{{ group.ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">
+								{% endif %}
+								<span>{{ group.BADGE_TEXT }}</span>
+							</span>
+						{% else %}
+							<span class="groupbadge-acp-muted">{{ lang('ACP_GROUPBADGE_NOT_SET') }}</span>
+						{% endif %}
+					</td>
+					<td>
+						{% if group.S_CONFIGURED %}
+							{% if group.S_ENABLED %}
+								<span class="groupbadge-acp-status-active">{{ lang('ACP_GROUPBADGE_ACTIVE') }}</span>
+							{% else %}
+								<span class="groupbadge-acp-status-inactive">{{ lang('ACP_GROUPBADGE_INACTIVE') }}</span>
+							{% endif %}
+						{% else %}
+							<span class="groupbadge-acp-muted">&mdash;</span>
+						{% endif %}
+					</td>
+					<td class="groupbadge-acp-actions-col">
+						<a href="{{ group.U_EDIT }}">{{ group.S_CONFIGURED ? lang('EDIT') : lang('ACP_GROUPBADGE_CONFIGURE') }}</a>
+						{% if group.S_CONFIGURED %}
+							&bull;
+							<a href="{{ group.U_TOGGLE }}">{{ group.S_ENABLED ? lang('DISABLE') : lang('ENABLE') }}</a>
+							&bull;
+							<a href="{{ group.U_DELETE }}">{{ lang('DELETE') }}</a>
+						{% endif %}
+					</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+{% endif %}
+
+{% include 'overall_footer.html' %}

@@ -1,0 +1,74 @@
+.groupbadge-acp-back {
+	float: right;
+}
+
+.rtl .groupbadge-acp-back {
+	float: left;
+}
+
+.groupbadge-acp-hidden {
+	display: none;
+}
+
+.groupbadge-acp-preview-box {
+	margin-bottom: 15px;
+}
+
+.groupbadge-acp-preview-stage {
+	padding: 12px 10px;
+}
+
+.groupbadge-acp-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 10px;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1.4;
+	vertical-align: middle;
+}
+
+.groupbadge-acp-icon {
+	display: inline-flex;
+	align-items: center;
+}
+
+.groupbadge-acp-img {
+	width: 14px;
+	height: 14px;
+	object-fit: contain;
+	vertical-align: middle;
+}
+
+.groupbadge-acp-color-picker {
+	vertical-align: middle;
+	width: 36px;
+	height: 26px;
+	padding: 1px;
+	margin-right: 6px;
+	cursor: pointer;
+}
+
+.groupbadge-acp-actions-col {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.rtl .groupbadge-acp-actions-col {
+	text-align: left;
+}
+
+.groupbadge-acp-muted {
+	color: #6b7280;
+}
+
+.groupbadge-acp-status-active {
+	color: #228822;
+	font-weight: 700;
+}
+
+.groupbadge-acp-status-inactive {
+	color: #bc2a4d;
+	font-weight: 700;
+}

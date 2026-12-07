@@ -22,4 +22,8 @@ $lang = array_merge($lang, [
 	'ACP_GROUPBADGE_TITLE'			=> 'Group badge',
 	'ACP_GROUPBADGE_MANAGE'			=> 'Manage badges',
 	'LOG_GROUPBADGE_IMAGES_DIR_FAIL'	=> '<strong>Group Badge:</strong> Could not create the images directory.<br>» %s',
+	'LOG_GROUPBADGE_SAVED'			=> '<strong>Group Badge:</strong> Updated badge for group %s',
+	'LOG_GROUPBADGE_ENABLED'		=> '<strong>Group Badge:</strong> Enabled badge for group %s',
+	'LOG_GROUPBADGE_DISABLED'		=> '<strong>Group Badge:</strong> Disabled badge for group %s',
+	'LOG_GROUPBADGE_DELETED'		=> '<strong>Group Badge:</strong> Removed badge for group %s',
 ]);
