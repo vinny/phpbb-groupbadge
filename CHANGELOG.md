@@ -21,3 +21,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ACP Twig template, stylesheet, live preview script (`adm/style/acp_groupbadge.*`), and English ACP language strings (`language/en/acp_groupbadge.php`).
 - Badge HTML renderer service (`service/badge_renderer.php`) with per-request caching, safe CSS sanitization, Font Awesome / local image icon rendering, and group color fallback.
 - Event listener (`event/listener.php`) replacing user and group ranks (`core.get_user_rank_after`, `core.get_group_rank_after`) with active default-group badges and handling cache/record cleanup on group updates and deletions.
+- Frontend template event (`styles/all/template/event/overall_header_head_append.html`) loading the badge stylesheet across all styles.
+- Scoped, responsive badge stylesheet (`styles/all/theme/groupbadge.css`) with Font Awesome and local image icon support.

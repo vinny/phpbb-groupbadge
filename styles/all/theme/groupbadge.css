@@ -1,0 +1,73 @@
+.groupbadge {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: 3px 10px;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1.4;
+	vertical-align: middle;
+	text-decoration: none;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.groupbadge .groupbadge-icon {
+	font-size: 12px;
+	line-height: 1;
+	flex-shrink: 0;
+	color: inherit;
+}
+
+.groupbadge .groupbadge-img {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	max-width: 14px;
+	max-height: 14px;
+	object-fit: contain;
+	flex-shrink: 0;
+	vertical-align: middle;
+}
+
+.groupbadge .groupbadge-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.postprofile dd.profile-rank .groupbadge {
+	margin-top: 2px;
+}
+
+table.table1 span.rank-img .groupbadge {
+	padding: 2px 8px;
+	font-size: 10px;
+}
+
+@media (max-width: 700px) {
+	.groupbadge {
+		gap: 4px;
+		padding: 2px 8px;
+		font-size: 10px;
+	}
+
+	.groupbadge .groupbadge-icon {
+		font-size: 11px;
+	}
+
+	.groupbadge .groupbadge-img {
+		width: 12px;
+		height: 12px;
+		max-width: 12px;
+		max-height: 12px;
+	}
+}
+
+@media (max-width: 550px) {
+	.postprofile dd.profile-rank .groupbadge {
+		margin-top: 4px;
+	}
+}

@@ -1,0 +1,4 @@
+{% if not definition.INCLUDED_GROUPBADGECSS %}
+	{% INCLUDECSS '@vinny_groupbadge/groupbadge.css' %}
+	{% DEFINE INCLUDED_GROUPBADGECSS = true %}
+{% endif %}
