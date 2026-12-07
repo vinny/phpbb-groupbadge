@@ -207,7 +207,7 @@ class acp_controller
 			'bg_color'			=> ($existing && $existing['bg_color'] !== '') ? $existing['bg_color'] : $group_color,
 			'text_color'		=> $existing ? $existing['text_color'] : '#ffffff',
 			'font_family'		=> $existing ? $existing['font_family'] : '',
-			'border_radius'		=> $existing ? $existing['border_radius'] : '20px',
+			'border_radius'		=> $existing ? $this->extract_border_radius_px($existing['border_radius']) : 20,
 			'enabled'			=> $existing ? $existing['enabled'] : true,
 		];
 
@@ -228,7 +228,7 @@ class acp_controller
 			$form_data['bg_color'] = trim($this->request->variable('bg_color', $group_color));
 			$form_data['text_color'] = trim($this->request->variable('text_color', '#ffffff'));
 			$form_data['font_family'] = trim($this->request->variable('font_family', ''));
-			$form_data['border_radius'] = trim($this->request->variable('border_radius', '20px'));
+			$form_data['border_radius'] = $this->request->variable('border_radius', 20);
 			$form_data['enabled'] = (bool) $this->request->variable('enabled', 1);
 
 			if (utf8_strlen($form_data['badge_text']) === 0)
@@ -323,11 +323,7 @@ class acp_controller
 				}
 			}
 
-			if ($form_data['border_radius'] === '')
-			{
-				$form_data['border_radius'] = '20px';
-			}
-			else if (strlen($form_data['border_radius']) > 20 || !preg_match('/^\d+(?:\.\d+)?(?:px|em|rem|%)(?:\s+\d+(?:\.\d+)?(?:px|em|rem|%)){0,3}$/', $form_data['border_radius']))
+			if ($form_data['border_radius'] < 0 || $form_data['border_radius'] > 100)
 			{
 				$errors[] = $this->language->lang('ACP_GROUPBADGE_ERROR_BORDER_RADIUS');
 			}
@@ -341,7 +337,7 @@ class acp_controller
 					'bg_color'		=> $bg_color,
 					'text_color'	=> $form_data['text_color'],
 					'font_family'	=> $form_data['font_family'],
-					'border_radius'	=> $form_data['border_radius'],
+					'border_radius'	=> $form_data['border_radius'] . 'px',
 					'enabled'		=> $form_data['enabled'],
 				]);
 
@@ -470,6 +466,23 @@ class acp_controller
 			'action'	=> 'delete',
 			'group_id'	=> $group_id,
 		]));
+	}
+
+	/**
+	* Extract numeric pixel value from a stored CSS border-radius string.
+	*
+	* @param string $value
+	* @return int
+	*/
+	protected function extract_border_radius_px($value)
+	{
+		if (preg_match('/^(\d+)/', trim((string) $value), $matches))
+		{
+			$px = (int) $matches[1];
+			return max(0, min(100, $px));
+		}
+
+		return 20;
 	}
 
 	/**

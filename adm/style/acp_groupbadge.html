@@ -23,7 +23,7 @@
 			data-group-color="{{ GROUP_COLOR }}"
 			data-images-base="{{ IMAGES_BASE_URL }}">
 			<span id="groupbadge-live-preview" class="groupbadge-acp-badge"
-				style="background-color: {{ S_USE_GROUP_COLOR ? GROUP_COLOR : BG_COLOR }}; color: {{ TEXT_COLOR }}; border-radius: {{ BORDER_RADIUS }};{% if FONT_FAMILY %} font-family: {{ FONT_FAMILY }};{% endif %}">
+				style="background-color: {{ S_USE_GROUP_COLOR ? GROUP_COLOR : BG_COLOR }}; color: {{ TEXT_COLOR }}; border-radius: {{ BORDER_RADIUS }}px;{% if FONT_FAMILY %} font-family: {{ FONT_FAMILY }};{% endif %}">
 				<span id="groupbadge-preview-icon" class="groupbadge-acp-icon">
 					{% if ICON_TYPE == 'fa' and ICON_VALUE_FA %}
 						<i class="icon {{ ICON_VALUE_FA }} fa-fw" aria-hidden="true"></i>
@@ -99,16 +99,14 @@
 			<dl class="groupbadge-acp-field-bgcolor{% if S_USE_GROUP_COLOR %} groupbadge-acp-hidden{% endif %}">
 				<dt><label for="bg_color">{{ lang('ACP_GROUPBADGE_BG_COLOR') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_BG_COLOR_EXPLAIN') }}</span></dt>
 				<dd>
-					<input type="color" id="bg_color_picker" value="{{ BG_COLOR }}" class="groupbadge-acp-color-picker">
-					<input type="text" id="bg_color" name="bg_color" value="{{ BG_COLOR }}" maxlength="7" class="inputbox autowidth" size="10">
+					<input type="color" id="bg_color" name="bg_color" value="{{ BG_COLOR }}" class="groupbadge-acp-color-picker">
 				</dd>
 			</dl>
 
 			<dl>
 				<dt><label for="text_color">{{ lang('ACP_GROUPBADGE_TEXT_COLOR') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_TEXT_COLOR_EXPLAIN') }}</span></dt>
 				<dd>
-					<input type="color" id="text_color_picker" value="{{ TEXT_COLOR }}" class="groupbadge-acp-color-picker">
-					<input type="text" id="text_color" name="text_color" value="{{ TEXT_COLOR }}" maxlength="7" class="inputbox autowidth" size="10">
+					<input type="color" id="text_color" name="text_color" value="{{ TEXT_COLOR }}" class="groupbadge-acp-color-picker">
 				</dd>
 			</dl>
 
@@ -129,7 +127,7 @@
 
 			<dl>
 				<dt><label for="border_radius">{{ lang('ACP_GROUPBADGE_BORDER_RADIUS') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_BORDER_RADIUS_EXPLAIN') }}</span></dt>
-				<dd><input type="text" id="border_radius" name="border_radius" value="{{ BORDER_RADIUS }}" maxlength="20" class="inputbox autowidth" size="15"></dd>
+				<dd><input type="number" id="border_radius" name="border_radius" value="{{ BORDER_RADIUS }}" min="0" max="100" step="1" class="inputbox autowidth"> px</dd>
 			</dl>
 
 			<p class="submit-buttons">

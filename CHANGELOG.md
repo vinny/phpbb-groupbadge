@@ -23,3 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Event listener (`event/listener.php`) replacing user and group ranks (`core.get_user_rank_after`, `core.get_group_rank_after`) with active default-group badges and handling cache/record cleanup on group updates and deletions.
 - Frontend template event (`styles/all/template/event/overall_header_head_append.html`) loading the badge stylesheet across all styles.
 - Scoped, responsive badge stylesheet (`styles/all/theme/groupbadge.css`) with Font Awesome and local image icon support.
+
+### Changed
+
+- Simplified ACP color fields to show only the native color picker button (without separate hex text inputs).
+- Changed the ACP border radius field to a numeric input (`0`–`100`) with a static `px` suffix.
+- Allowed selecting server-uploaded `.svg` files under **Existing image** while keeping web uploads restricted to GIF, JPG, PNG, and WebP.

@@ -18,9 +18,7 @@
 	var faInput = document.getElementById('icon_value_fa');
 	var imageSelect = document.getElementById('icon_value_image');
 	var useGroupColor = document.getElementById('use_group_color');
-	var bgColorPicker = document.getElementById('bg_color_picker');
 	var bgColorInput = document.getElementById('bg_color');
-	var textColorPicker = document.getElementById('text_color_picker');
 	var textColorInput = document.getElementById('text_color');
 	var fontFamilyInput = document.getElementById('font_family');
 	var borderRadiusInput = document.getElementById('border_radius');
@@ -66,7 +64,11 @@
 		}
 
 		if (borderRadiusInput) {
-			preview.style.borderRadius = borderRadiusInput.value.trim() || '20px';
+			var radius = parseInt(borderRadiusInput.value, 10);
+			if (isNaN(radius) || radius < 0) {
+				radius = 0;
+			}
+			preview.style.borderRadius = radius + 'px';
 		}
 
 		if (previewIcon && iconTypeSelect) {
@@ -88,28 +90,6 @@
 		}
 	}
 
-	function bindColorSync(picker, input) {
-		if (!picker || !input) {
-			return;
-		}
-
-		picker.addEventListener('input', function() {
-			input.value = picker.value;
-			updatePreview();
-		});
-
-		input.addEventListener('input', function() {
-			var val = input.value.trim();
-			if (isHexColor(val)) {
-				picker.value = val;
-			}
-			updatePreview();
-		});
-	}
-
-	bindColorSync(bgColorPicker, bgColorInput);
-	bindColorSync(textColorPicker, textColorInput);
-
 	if (iconTypeSelect) {
 		iconTypeSelect.addEventListener('change', function() {
 			updateVisibility();
@@ -124,7 +104,7 @@
 		});
 	}
 
-	var liveInputs = [badgeTextInput, faInput, imageSelect, fontFamilyInput, borderRadiusInput];
+	var liveInputs = [badgeTextInput, faInput, imageSelect, bgColorInput, textColorInput, fontFamilyInput, borderRadiusInput];
 	for (var i = 0; i < liveInputs.length; i++) {
 		if (liveInputs[i]) {
 			liveInputs[i].addEventListener('input', updatePreview);

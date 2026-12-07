@@ -17,11 +17,11 @@ use vinny\groupbadge\ext;
 */
 class image_manager
 {
-	/** @var array Allowed image extensions */
+	/** @var array Allowed image extensions for web uploads */
 	const ALLOWED_EXTENSIONS = ['gif', 'jpg', 'jpeg', 'png', 'webp'];
 
-	/** @var string Regex validating a safe managed filename */
-	const FILENAME_PATTERN = '/^[a-zA-Z0-9._-]+\.(?:gif|jpe?g|png|webp)$/i';
+	/** @var string Regex validating safe existing image filenames (including server-uploaded SVG) */
+	const FILENAME_PATTERN = '/^[a-zA-Z0-9._-]+\.(?:gif|jpe?g|png|webp|svg)$/i';
 
 	/** @var \phpbb\files\upload */
 	protected $files_upload;
