@@ -1,4 +1,31 @@
 imports:
     - { resource: tables.yml }
 
-services: {}
+services:
+    vinny.groupbadge.badge_manager:
+        class: vinny\groupbadge\service\badge_manager
+        arguments:
+            - '@dbal.conn'
+            - '@cache.driver'
+            - '@group_helper'
+            - '%vinny.groupbadge.tables.groupbadge%'
+
+    vinny.groupbadge.image_manager:
+        class: vinny\groupbadge\service\image_manager
+        arguments:
+            - '@files.upload'
+            - '@filesystem'
+            - '%core.root_path%'
+
+    vinny.groupbadge.acp.controller:
+        class: vinny\groupbadge\controller\acp_controller
+        arguments:
+            - '@auth'
+            - '@language'
+            - '@log'
+            - '@request'
+            - '@template'
+            - '@user'
+            - '@vinny.groupbadge.badge_manager'
+            - '@vinny.groupbadge.image_manager'
+            - '%core.root_path%'
