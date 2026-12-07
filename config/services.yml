@@ -17,6 +17,22 @@ services:
             - '@filesystem'
             - '%core.root_path%'
 
+    vinny.groupbadge.badge_renderer:
+        class: vinny\groupbadge\service\badge_renderer
+        arguments:
+            - '@vinny.groupbadge.badge_manager'
+            - '@vinny.groupbadge.image_manager'
+            - '@path_helper'
+            - '%core.root_path%'
+
+    vinny.groupbadge.listener:
+        class: vinny\groupbadge\event\listener
+        arguments:
+            - '@vinny.groupbadge.badge_manager'
+            - '@vinny.groupbadge.badge_renderer'
+        tags:
+            - { name: event.listener }
+
     vinny.groupbadge.acp.controller:
         class: vinny\groupbadge\controller\acp_controller
         arguments:
