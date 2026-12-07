@@ -1,0 +1,2 @@
+parameters:
+    vinny.groupbadge.tables.groupbadge: '%core.table_prefix%groupbadge'
