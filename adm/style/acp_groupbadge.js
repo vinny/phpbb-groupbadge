@@ -18,6 +18,9 @@
 	var iconPositionSelect = document.getElementById('icon_position');
 	var faInput = document.getElementById('icon_value_fa');
 	var imageSelect = document.getElementById('icon_value_image');
+	var badgeImageInput = document.getElementById('badge_image');
+	var uploadButton = document.getElementById('upload_image');
+	var uploadStatus = document.getElementById('groupbadge-upload-status');
 	var useGroupColor = document.getElementById('use_group_color');
 	var bgColorInput = document.getElementById('bg_color');
 	var textColorInput = document.getElementById('text_color');
@@ -250,6 +253,80 @@
 	}
 
 	var form = document.getElementById('acp_groupbadge_edit');
+
+	function setUploadStatus(message, type) {
+		if (!uploadStatus) {
+			return;
+		}
+
+		uploadStatus.textContent = message || '';
+		uploadStatus.classList.remove('is-success', 'is-error');
+		if (type === 'success') {
+			uploadStatus.classList.add('is-success');
+		} else if (type === 'error') {
+			uploadStatus.classList.add('is-error');
+		}
+	}
+
+	if (uploadButton && badgeImageInput && form && window.fetch && window.FormData) {
+		uploadButton.addEventListener('click', function(e) {
+			e.preventDefault();
+
+			if (!badgeImageInput.files || !badgeImageInput.files.length) {
+				setUploadStatus(uploadButton.getAttribute('data-lang-no-file') || '', 'error');
+				return;
+			}
+
+			var formData = new FormData(form);
+			formData.append('upload_image', '1');
+
+			uploadButton.disabled = true;
+			setUploadStatus(uploadButton.getAttribute('data-lang-uploading') || '', '');
+
+			fetch(form.action, {
+				method: 'POST',
+				headers: {
+					'X-Requested-With': 'XMLHttpRequest'
+				},
+				body: formData
+			})
+				.then(function(response) {
+					return response.json();
+				})
+				.then(function(data) {
+					if (data && data.success && data.filename) {
+						if (imageSelect) {
+							var exists = false;
+							for (var i = 0; i < imageSelect.options.length; i++) {
+								if (imageSelect.options[i].value === data.filename) {
+									exists = true;
+									break;
+								}
+							}
+							if (!exists) {
+								var opt = document.createElement('option');
+								opt.value = data.filename;
+								opt.textContent = data.filename;
+								imageSelect.appendChild(opt);
+							}
+							imageSelect.value = data.filename;
+						}
+						badgeImageInput.value = '';
+						setUploadStatus(data.message || '', 'success');
+						updatePreview();
+					} else {
+						setUploadStatus((data && data.message) ? data.message : (uploadButton.getAttribute('data-lang-error') || ''), 'error');
+					}
+				})
+				.catch(function() {
+					setUploadStatus(uploadButton.getAttribute('data-lang-error') || '', 'error');
+				})
+				.finally(function() {
+					uploadButton.disabled = false;
+				});
+		});
+	}
+
 	if (form) {
 		form.addEventListener('reset', function() {
 			setTimeout(function() {

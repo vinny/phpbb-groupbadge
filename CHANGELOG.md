@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Scoped, responsive badge stylesheet (`styles/all/theme/groupbadge.css`) with Font Awesome and local image icon support.
 - Icon position option (`icon_position`) supporting inside left, inside right, outside left, and outside right of the badge.
 - Font size option (`font_size`, 9–20 px) with proportional badge padding and outside icon height scaling.
+- Standalone **Upload** button in the ACP badge form (with AJAX upload and non-JS POST fallback) so uploaded images are added, selected, and shown in the live preview before saving.
 
 ### Changed
 

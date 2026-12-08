@@ -193,3 +193,28 @@ fieldset dl.groupbadge-acp-font-row::after {
 	color: #bc2a4d;
 	font-weight: 700;
 }
+
+.groupbadge-acp-upload-btn {
+	margin-left: 6px;
+	vertical-align: middle;
+}
+
+.rtl .groupbadge-acp-upload-btn {
+	margin-left: 0;
+	margin-right: 6px;
+}
+
+.groupbadge-acp-upload-status {
+	display: inline-block;
+	margin-left: 8px;
+	font-size: 12px;
+	vertical-align: middle;
+}
+
+.groupbadge-acp-upload-status.is-success {
+	color: #228822;
+}
+
+.groupbadge-acp-upload-status.is-error {
+	color: #bc2a4d;
+}

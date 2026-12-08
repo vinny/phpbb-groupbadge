@@ -235,25 +235,69 @@ class acp_controller
 
 		add_form_key(self::FORM_KEY);
 
-		if ($this->request->is_set_post('submit'))
+		if ($this->request->is_set_post('upload_image'))
+		{
+			$form_data = $this->read_form_data($group_color);
+
+			if (!check_form_key(self::FORM_KEY))
+			{
+				$error_msg = $this->language->lang('FORM_INVALID');
+				if ($this->request->is_ajax())
+				{
+					$json_response = new \phpbb\json_response();
+					$json_response->send(['success' => false, 'message' => $error_msg]);
+				}
+				$errors[] = $error_msg;
+			}
+			else
+			{
+				try
+				{
+					$uploaded_name = $this->image_manager->upload('badge_image');
+					$form_data['icon_type'] = 'image';
+					$form_data['icon_value_image'] = $uploaded_name;
+
+					if ($this->request->is_ajax())
+					{
+						$json_response = new \phpbb\json_response();
+						$json_response->send([
+							'success'	=> true,
+							'filename'	=> $uploaded_name,
+							'url'		=> $this->image_manager->get_image_url($uploaded_name),
+							'message'	=> $this->language->lang('ACP_GROUPBADGE_IMAGE_UPLOADED'),
+						]);
+					}
+				}
+				catch (\phpbb\filesystem\exception\filesystem_exception $e)
+				{
+					$error_msg = $this->language->lang('ACP_GROUPBADGE_ERROR_UPLOAD_DIR');
+					if ($this->request->is_ajax())
+					{
+						$json_response = new \phpbb\json_response();
+						$json_response->send(['success' => false, 'message' => $error_msg]);
+					}
+					$errors[] = $error_msg;
+				}
+				catch (\phpbb\exception\runtime_exception $e)
+				{
+					$error_msg = $this->language->lang($e->getMessage());
+					if ($this->request->is_ajax())
+					{
+						$json_response = new \phpbb\json_response();
+						$json_response->send(['success' => false, 'message' => $error_msg]);
+					}
+					$errors[] = $error_msg;
+				}
+			}
+		}
+		else if ($this->request->is_set_post('submit'))
 		{
 			if (!check_form_key(self::FORM_KEY))
 			{
 				$errors[] = $this->language->lang('FORM_INVALID');
 			}
 
-			$form_data['badge_text'] = trim($this->request->variable('badge_text', '', true));
-			$form_data['icon_type'] = $this->request->variable('icon_type', 'fa');
-			$form_data['icon_value_fa'] = trim($this->request->variable('icon_value_fa', ''));
-			$form_data['icon_value_image'] = $this->request->variable('icon_value_image', '');
-			$form_data['icon_position'] = $this->request->variable('icon_position', 'left');
-			$form_data['use_group_color'] = (bool) $this->request->variable('use_group_color', 0);
-			$form_data['bg_color'] = trim($this->request->variable('bg_color', $group_color));
-			$form_data['text_color'] = trim($this->request->variable('text_color', '#ffffff'));
-			$form_data['font_family'] = trim($this->request->variable('font_family', ''));
-			$form_data['font_size'] = $this->request->variable('font_size', 12);
-			$form_data['border_radius'] = $this->request->variable('border_radius', 20);
-			$form_data['enabled'] = (bool) $this->request->variable('enabled', 1);
+			$form_data = $this->read_form_data($group_color);
 
 			if (utf8_strlen($form_data['badge_text']) === 0)
 			{
@@ -520,6 +564,30 @@ class acp_controller
 			'action'	=> 'delete',
 			'group_id'	=> $group_id,
 		]));
+	}
+
+	/**
+	* Read badge edit form fields from the current request.
+	*
+	* @param string $group_color Default fallback group color
+	* @return array
+	*/
+	protected function read_form_data($group_color)
+	{
+		return [
+			'badge_text'		=> trim($this->request->variable('badge_text', '', true)),
+			'icon_type'			=> $this->request->variable('icon_type', 'fa'),
+			'icon_value_fa'		=> trim($this->request->variable('icon_value_fa', '')),
+			'icon_value_image'	=> $this->request->variable('icon_value_image', ''),
+			'icon_position'		=> $this->request->variable('icon_position', 'left'),
+			'use_group_color'	=> (bool) $this->request->variable('use_group_color', 0),
+			'bg_color'			=> trim($this->request->variable('bg_color', $group_color)),
+			'text_color'		=> trim($this->request->variable('text_color', '#ffffff')),
+			'font_family'		=> trim($this->request->variable('font_family', '')),
+			'font_size'			=> $this->request->variable('font_size', 12),
+			'border_radius'		=> $this->request->variable('border_radius', 20),
+			'enabled'			=> (bool) $this->request->variable('enabled', 1),
+		];
 	}
 
 	/**

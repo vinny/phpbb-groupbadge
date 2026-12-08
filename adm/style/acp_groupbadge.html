@@ -90,7 +90,16 @@
 
 			<dl class="groupbadge-acp-field-image{% if ICON_TYPE != 'image' %} groupbadge-acp-hidden{% endif %}">
 				<dt><label for="badge_image">{{ lang('ACP_GROUPBADGE_IMAGE_UPLOAD') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_IMAGE_UPLOAD_EXPLAIN') }}</span></dt>
-				<dd><input type="file" id="badge_image" name="badge_image" accept="image/gif,image/jpeg,image/png,image/webp"></dd>
+				<dd>
+					<input type="file" id="badge_image" name="badge_image" accept="image/gif,image/jpeg,image/png,image/webp" class="inputbox autowidth">
+					<button type="submit" class="button2 groupbadge-acp-upload-btn" id="upload_image" name="upload_image" value="1" formnovalidate
+						data-lang-no-file="{{ lang('ACP_GROUPBADGE_ERROR_NO_FILE')|e('html_attr') }}"
+						data-lang-uploading="{{ lang('ACP_GROUPBADGE_IMAGE_UPLOADING')|e('html_attr') }}"
+						data-lang-error="{{ lang('ACP_GROUPBADGE_ERROR_UPLOAD_FAILED')|e('html_attr') }}">
+						<i class="icon fa-fw fa-upload" aria-hidden="true"></i> <span>{{ lang('ACP_GROUPBADGE_IMAGE_UPLOAD_BTN') }}</span>
+					</button>
+					<span id="groupbadge-upload-status" class="groupbadge-acp-upload-status" role="status" aria-live="polite"></span>
+				</dd>
 			</dl>
 
 			<dl>
