@@ -588,6 +588,8 @@ class acp_controller
 			'action'	=> 'delete',
 			'group_id'	=> $group_id,
 		]));
+
+		redirect($this->u_action);
 	}
 
 	/**

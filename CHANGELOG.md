@@ -44,3 +44,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed upload error translation in the ACP by loading phpBB’s `posting` language file and ordering `filesystem_exception` before `runtime_exception`.
 - Replaced `htmlspecialchars()` with phpBB’s `utf8_htmlspecialchars()` in `service/badge_renderer.php` and added an explicit `(int)` cast inline in `service/badge_manager.php` to pass phpBB EPV validation cleanly.
 - Updated `ext.php` (`is_enableable()`), `composer.json` (`composer/installers`), and `overall_header_head_append.html` to match official phpBB extension conventions.
+- Fixed cancelling the non-AJAX delete confirmation (`No`) rendering an empty ACP table by redirecting back to the group badge list.
