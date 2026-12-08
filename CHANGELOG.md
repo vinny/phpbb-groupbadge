@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Font size option (`font_size`, 9–20 px) with proportional badge padding and outside icon height scaling.
 - Standalone **Upload** button in the ACP badge form (with AJAX upload and non-JS POST fallback) so uploaded images are added, selected, and shown in the live preview before saving.
 - JavaScript and CSS linting configuration (`package.json`, `eslint.config.js`, `.stylelintrc.json`) with `npm run lint` (`lint:js` and `lint:css`).
+- GitHub Actions CI workflows (`.github/workflows/tests.yml` and `.github/workflows/release.yml`) and `.gitattributes` to exclude development files from release archives.
+- PHPUnit configuration (`phpunit.xml.dist`) with unit tests (`tests/service/badge_renderer_test.php`, `tests/event/listener_test.php`) and functional ACP/frontend test (`tests/functional/acp_groupbadge_test.php`).
 
 ### Changed
 
