@@ -29,7 +29,7 @@ class groupbadge_info
 				'manage'	=> [
 					'title'	=> 'ACP_GROUPBADGE_MANAGE',
 					'auth'	=> 'ext_vinny/groupbadge && acl_a_group',
-					'cat'	=> ['ACP_GROUPBADGE_TITLE'],
+					'cat'	=> ['ACP_GROUPS'],
 				],
 			],
 		];

@@ -33,7 +33,8 @@ class install_acp_module extends \phpbb\db\migration\migration
 		$sql = 'SELECT module_id
 			FROM ' . $this->table_prefix . "modules
 			WHERE module_class = 'acp'
-				AND module_langname = 'ACP_GROUPBADGE_TITLE'";
+				AND module_basename = '" . $this->db->sql_escape('\vinny\groupbadge\acp\groupbadge_module') . "'
+				AND module_mode = 'manage'";
 		$result = $this->db->sql_query($sql);
 		$module_id = (int) $this->db->sql_fetchfield('module_id');
 		$this->db->sql_freeresult($result);
@@ -49,12 +50,7 @@ class install_acp_module extends \phpbb\db\migration\migration
 		return [
 			['module.add', [
 				'acp',
-				'ACP_CAT_DOT_MODS',
-				'ACP_GROUPBADGE_TITLE',
-			]],
-			['module.add', [
-				'acp',
-				'ACP_GROUPBADGE_TITLE',
+				'ACP_GROUPS',
 				[
 					'module_basename'	=> '\vinny\groupbadge\acp\groupbadge_module',
 					'modes'				=> ['manage'],
@@ -71,16 +67,11 @@ class install_acp_module extends \phpbb\db\migration\migration
 		return [
 			['module.remove', [
 				'acp',
-				'ACP_GROUPBADGE_TITLE',
+				'ACP_GROUPS',
 				[
 					'module_basename'	=> '\vinny\groupbadge\acp\groupbadge_module',
 					'modes'				=> ['manage'],
 				],
-			]],
-			['module.remove', [
-				'acp',
-				'ACP_CAT_DOT_MODS',
-				'ACP_GROUPBADGE_TITLE',
 			]],
 		];
 	}

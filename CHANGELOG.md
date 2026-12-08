@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Base Symfony configuration (`config/tables.yml` and `config/services.yml`).
 - Initial English ACP language strings (`language/en/info_acp_groupbadge.php`).
 - Project documentation (`README.md` and `CHANGELOG.md`).
-- ACP module registration migration (`migrations/v100/install_acp_module.php`) and module entry files (`acp/groupbadge_info.php`, `acp/groupbadge_module.php`).
+- ACP module registration migration (`migrations/v100/install_acp_module.php`) under **Users and Groups -> Groups** (`ACP_GROUPS`) and module entry files (`acp/groupbadge_info.php`, `acp/groupbadge_module.php`).
 - Badge storage/caching service (`service/badge_manager.php`) and image upload/listing service (`service/image_manager.php`).
 - ACP management controller (`controller/acp_controller.php`) with group listing, badge configuration form, image upload to `/images/groupbadge/`, enable/disable toggle, and badge removal.
 - ACP Twig template, stylesheet, live preview script (`adm/style/acp_groupbadge.*`), and English ACP language strings (`language/en/acp_groupbadge.php`).
