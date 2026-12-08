@@ -136,12 +136,11 @@
 				<dt><label for="border_radius">{{ lang('ACP_GROUPBADGE_BORDER_RADIUS') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_BORDER_RADIUS_EXPLAIN') }}</span></dt>
 				<dd><input type="number" id="border_radius" name="border_radius" value="{{ BORDER_RADIUS }}" min="0" max="100" step="1" class="inputbox autowidth"> px</dd>
 			</dl>
+		</fieldset>
 
-			<p class="submit-buttons">
-				<input class="button1" type="submit" id="submit" name="submit" value="{{ lang('SUBMIT') }}">&nbsp;
-				<a href="{{ U_BACK }}" class="button2">{{ lang('CANCEL') }}</a>
-			</p>
-
+		<fieldset class="submit-buttons">
+			<input class="button1" type="submit" id="submit" name="submit" value="{{ lang('SUBMIT') }}">&nbsp;
+			<input class="button2" type="reset" id="reset" name="reset" value="{{ lang('RESET') }}">
 			{{ S_FORM_TOKEN }}
 		</fieldset>
 	</form>

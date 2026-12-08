@@ -160,6 +160,16 @@
 		}
 	}
 
+	var form = document.getElementById('acp_groupbadge_edit');
+	if (form) {
+		form.addEventListener('reset', function() {
+			setTimeout(function() {
+				updateVisibility();
+				updatePreview();
+			}, 0);
+		});
+	}
+
 	updateVisibility();
 	updatePreview();
 })();
