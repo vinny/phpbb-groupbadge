@@ -27,7 +27,7 @@ class acp_groupbadge_test extends \phpbb_functional_test_case
 		$this->add_lang_ext('vinny/groupbadge', ['info_acp_groupbadge', 'acp_groupbadge']);
 
 		$crawler = self::request('GET', 'adm/index.php?i=-vinny-groupbadge-acp-groupbadge_module&mode=manage&sid=' . $this->sid);
-		$this->assertStringContainsString($this->lang('ACP_GROUPBADGE_TITLE'), $crawler->filter('h1')->text());
+		$this->assertStringContainsString($this->lang('ACP_GROUPBADGE_TITLE'), $crawler->filter('#main h1')->text());
 		$this->assertGreaterThan(0, $crawler->filter('table.groupbadge-acp-table tbody tr')->count());
 
 		// Open edit form for Administrators group (group_id = 5)
