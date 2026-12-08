@@ -65,7 +65,8 @@ $lang = array_merge($lang, [
 	'ACP_GROUPBADGE_TEXT_COLOR'				=> 'Text colour',
 	'ACP_GROUPBADGE_TEXT_COLOR_EXPLAIN'		=> 'Choose a colour for the badge label and Font Awesome icon.',
 	'ACP_GROUPBADGE_FONT_FAMILY'			=> 'Font family',
-	'ACP_GROUPBADGE_FONT_FAMILY_EXPLAIN'	=> 'Optional CSS font family, such as <code>Verdana, sans-serif</code>. Leave empty to inherit the board font.',
+	'ACP_GROUPBADGE_FONT_FAMILY_EXPLAIN'	=> 'Select a font for the badge text, or leave it on Board default to inherit the forum font.',
+	'ACP_GROUPBADGE_FONT_DEFAULT'			=> 'Board default',
 	'ACP_GROUPBADGE_BORDER_RADIUS'			=> 'Border radius',
 	'ACP_GROUPBADGE_BORDER_RADIUS_EXPLAIN'	=> 'Corner roundness in pixels (0 to 100).',
 
@@ -85,6 +86,6 @@ $lang = array_merge($lang, [
 	'ACP_GROUPBADGE_ERROR_UPLOAD_DIR'		=> 'Could not write to the /images/groupbadge/ directory.',
 	'ACP_GROUPBADGE_ERROR_BG_COLOR'			=> 'Enter a valid hex background colour (for example, #105289).',
 	'ACP_GROUPBADGE_ERROR_TEXT_COLOR'		=> 'Enter a valid hex text colour (for example, #ffffff).',
-	'ACP_GROUPBADGE_ERROR_FONT_FAMILY'		=> 'Font family contains unsupported characters or exceeds 100 characters.',
+	'ACP_GROUPBADGE_ERROR_FONT_FAMILY'		=> 'Select a valid font family from the list.',
 	'ACP_GROUPBADGE_ERROR_BORDER_RADIUS'	=> 'Enter a border radius between 0 and 100 pixels.',
 ]);

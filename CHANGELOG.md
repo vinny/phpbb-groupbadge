@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Simplified ACP color fields to show only the native color picker button (without separate hex text inputs).
 - Changed the ACP border radius field to a numeric input (`0`–`100`) with a static `px` suffix.
 - Allowed selecting server-uploaded `.svg` files under **Existing image** while keeping web uploads restricted to GIF, JPG, PNG, and WebP.
+- Replaced the free-text font family input with a visual dropdown list displaying each web-safe font in its own typeface.
 
 ### Fixed
 

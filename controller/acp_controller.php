@@ -21,6 +21,22 @@ class acp_controller
 {
 	const FORM_KEY = 'vinny_groupbadge_acp';
 
+	/** @var array Supported web-safe font families */
+	const FONT_OPTIONS = [
+		''														=> 'ACP_GROUPBADGE_FONT_DEFAULT',
+		'Arial, Helvetica, sans-serif'							=> 'Arial',
+		'Verdana, Geneva, sans-serif'							=> 'Verdana',
+		'Tahoma, Geneva, sans-serif'							=> 'Tahoma',
+		"'Trebuchet MS', Helvetica, sans-serif"					=> 'Trebuchet MS',
+		"'Segoe UI', Tahoma, sans-serif"						=> 'Segoe UI',
+		'Georgia, serif'										=> 'Georgia',
+		"'Times New Roman', Times, serif"						=> 'Times New Roman',
+		"'Palatino Linotype', 'Book Antiqua', Palatino, serif"	=> 'Palatino',
+		"'Courier New', Courier, monospace"						=> 'Courier New',
+		"'Lucida Console', Monaco, monospace"					=> 'Lucida Console',
+		'Impact, Charcoal, sans-serif'							=> 'Impact',
+	];
+
 	/** @var \phpbb\auth\auth */
 	protected $auth;
 
@@ -323,12 +339,9 @@ class acp_controller
 				$form_data['text_color'] = strtolower($form_data['text_color']);
 			}
 
-			if ($form_data['font_family'] !== '')
+			if (!array_key_exists($form_data['font_family'], self::FONT_OPTIONS))
 			{
-				if (strlen($form_data['font_family']) > 100 || !preg_match('/^[a-zA-Z0-9\s,\-\'"]+$/', $form_data['font_family']))
-				{
-					$errors[] = $this->language->lang('ACP_GROUPBADGE_ERROR_FONT_FAMILY');
-				}
+				$errors[] = $this->language->lang('ACP_GROUPBADGE_ERROR_FONT_FAMILY');
 			}
 
 			if ($form_data['border_radius'] < 0 || $form_data['border_radius'] > 100)
@@ -373,6 +386,24 @@ class acp_controller
 			]);
 		}
 
+		$selected_font_label = $this->language->lang('ACP_GROUPBADGE_FONT_DEFAULT');
+		foreach (self::FONT_OPTIONS as $font_value => $font_label)
+		{
+			$display_label = ($font_value === '') ? $this->language->lang($font_label) : $font_label;
+			$is_selected = ($form_data['font_family'] === $font_value);
+
+			if ($is_selected)
+			{
+				$selected_font_label = $display_label;
+			}
+
+			$this->template->assign_block_vars('fonts', [
+				'VALUE'		=> $font_value,
+				'LABEL'		=> $display_label,
+				'SELECTED'	=> $is_selected,
+			]);
+		}
+
 		$this->template->assign_vars([
 			'S_EDIT_MODE'		=> true,
 			'S_ERROR'			=> !empty($errors),
@@ -392,6 +423,7 @@ class acp_controller
 			'BG_COLOR'			=> $form_data['bg_color'],
 			'TEXT_COLOR'		=> $form_data['text_color'],
 			'FONT_FAMILY'		=> $form_data['font_family'],
+			'FONT_FAMILY_LABEL'	=> $selected_font_label,
 			'BORDER_RADIUS'		=> $form_data['border_radius'],
 			'S_ENABLED'			=> $form_data['enabled'],
 			'IMAGES_BASE_URL'	=> $this->root_path . ext::IMAGES_DIR . '/',

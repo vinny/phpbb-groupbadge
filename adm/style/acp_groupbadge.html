@@ -118,17 +118,25 @@
 			</dl>
 
 			<dl>
-				<dt><label for="font_family">{{ lang('ACP_GROUPBADGE_FONT_FAMILY') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_FONT_FAMILY_EXPLAIN') }}</span></dt>
+				<dt><label for="groupbadge-font-trigger">{{ lang('ACP_GROUPBADGE_FONT_FAMILY') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_FONT_FAMILY_EXPLAIN') }}</span></dt>
 				<dd>
-					<input type="text" id="font_family" name="font_family" value="{{ FONT_FAMILY }}" maxlength="100" list="groupbadge_font_list" class="inputbox medium">
-					<datalist id="groupbadge_font_list">
-						<option value="Arial, sans-serif">
-						<option value="Verdana, sans-serif">
-						<option value="Tahoma, sans-serif">
-						<option value="Trebuchet MS, sans-serif">
-						<option value="Georgia, serif">
-						<option value="Courier New, monospace">
-					</datalist>
+					<input type="hidden" id="font_family" name="font_family" value="{{ FONT_FAMILY }}" data-default-value="{{ FONT_FAMILY }}" data-default-label="{{ FONT_FAMILY_LABEL }}">
+					<div class="groupbadge-acp-font-picker" id="groupbadge-font-picker">
+						<button type="button" class="groupbadge-acp-font-trigger" id="groupbadge-font-trigger" aria-haspopup="listbox" aria-expanded="false">
+							<span id="groupbadge-font-current"{% if FONT_FAMILY %} style="font-family: {{ FONT_FAMILY }};"{% endif %}>{{ FONT_FAMILY_LABEL }}</span>
+							<span class="groupbadge-acp-font-caret" aria-hidden="true">&#9662;</span>
+						</button>
+						<ul class="groupbadge-acp-font-list groupbadge-acp-hidden" id="groupbadge-font-list" role="listbox">
+							{% for font in loops.fonts %}
+								<li role="option"
+									class="groupbadge-acp-font-option{% if font.SELECTED %} is-selected{% endif %}"
+									aria-selected="{{ font.SELECTED ? 'true' : 'false' }}"
+									tabindex="0"
+									data-font-value="{{ font.VALUE }}"
+									data-font-label="{{ font.LABEL }}"{% if font.VALUE %} style="font-family: {{ font.VALUE }};"{% endif %}>{{ font.LABEL }}</li>
+							{% endfor %}
+						</ul>
+					</div>
 				</dd>
 			</dl>
 

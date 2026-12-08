@@ -22,6 +22,11 @@
 	var bgColorInput = document.getElementById('bg_color');
 	var textColorInput = document.getElementById('text_color');
 	var fontFamilyInput = document.getElementById('font_family');
+	var fontPicker = document.getElementById('groupbadge-font-picker');
+	var fontTrigger = document.getElementById('groupbadge-font-trigger');
+	var fontCurrent = document.getElementById('groupbadge-font-current');
+	var fontList = document.getElementById('groupbadge-font-list');
+	var fontOptions = fontList ? fontList.querySelectorAll('.groupbadge-acp-font-option') : [];
 	var borderRadiusInput = document.getElementById('border_radius');
 
 	var positionFields = document.querySelectorAll('.groupbadge-acp-field-position');
@@ -160,10 +165,88 @@
 		}
 	}
 
+	function setFontSelection(value, label) {
+		if (!fontFamilyInput) {
+			return;
+		}
+
+		fontFamilyInput.value = value;
+
+		if (fontCurrent) {
+			fontCurrent.textContent = label;
+			fontCurrent.style.fontFamily = value;
+		}
+
+		for (var i = 0; i < fontOptions.length; i++) {
+			var isSelected = (fontOptions[i].getAttribute('data-font-value') === value);
+			fontOptions[i].classList.toggle('is-selected', isSelected);
+			fontOptions[i].setAttribute('aria-selected', isSelected ? 'true' : 'false');
+		}
+
+		updatePreview();
+	}
+
+	function closeFontList() {
+		if (fontList && fontTrigger) {
+			fontList.classList.add('groupbadge-acp-hidden');
+			fontTrigger.setAttribute('aria-expanded', 'false');
+		}
+	}
+
+	if (fontTrigger && fontList) {
+		fontTrigger.addEventListener('click', function() {
+			var isHidden = fontList.classList.contains('groupbadge-acp-hidden');
+			fontList.classList.toggle('groupbadge-acp-hidden', !isHidden);
+			fontTrigger.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+		});
+
+		for (var j = 0; j < fontOptions.length; j++) {
+			(function(option) {
+				function chooseOption() {
+					setFontSelection(
+						option.getAttribute('data-font-value') || '',
+						option.getAttribute('data-font-label') || ''
+					);
+					closeFontList();
+					fontTrigger.focus();
+				}
+
+				option.addEventListener('click', chooseOption);
+				option.addEventListener('keydown', function(e) {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						chooseOption();
+					} else if (e.key === 'Escape') {
+						closeFontList();
+						fontTrigger.focus();
+					}
+				});
+			})(fontOptions[j]);
+		}
+
+		document.addEventListener('click', function(e) {
+			if (fontPicker && !fontPicker.contains(e.target)) {
+				closeFontList();
+			}
+		});
+
+		document.addEventListener('keydown', function(e) {
+			if (e.key === 'Escape') {
+				closeFontList();
+			}
+		});
+	}
+
 	var form = document.getElementById('acp_groupbadge_edit');
 	if (form) {
 		form.addEventListener('reset', function() {
 			setTimeout(function() {
+				if (fontFamilyInput) {
+					setFontSelection(
+						fontFamilyInput.getAttribute('data-default-value') || '',
+						fontFamilyInput.getAttribute('data-default-label') || ''
+					);
+				}
 				updateVisibility();
 				updatePreview();
 			}, 0);

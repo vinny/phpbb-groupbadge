@@ -67,6 +67,75 @@
 	cursor: pointer;
 }
 
+.groupbadge-acp-font-picker {
+	position: relative;
+	display: inline-block;
+	width: 240px;
+	max-width: 100%;
+}
+
+.groupbadge-acp-font-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 5px 10px;
+	border: 1px solid #b4bac0;
+	border-radius: 3px;
+	background: #ffffff;
+	color: #333333;
+	font-size: 13px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.groupbadge-acp-font-trigger:hover,
+.groupbadge-acp-font-trigger:focus {
+	border-color: #105289;
+	outline: none;
+}
+
+.groupbadge-acp-font-caret {
+	margin-left: 8px;
+	font-size: 11px;
+	color: #666666;
+}
+
+.groupbadge-acp-font-list {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	z-index: 20;
+	margin: 2px 0 0;
+	padding: 4px 0;
+	list-style: none;
+	max-height: 220px;
+	overflow-y: auto;
+	border: 1px solid #b4bac0;
+	border-radius: 3px;
+	background: #ffffff;
+	box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.groupbadge-acp-font-option {
+	padding: 6px 10px;
+	font-size: 13px;
+	color: #333333;
+	cursor: pointer;
+}
+
+.groupbadge-acp-font-option:hover,
+.groupbadge-acp-font-option:focus {
+	background: #eef4fa;
+	outline: none;
+}
+
+.groupbadge-acp-font-option.is-selected {
+	background: #105289;
+	color: #ffffff;
+}
+
 .groupbadge-acp-actions-col {
 	text-align: right;
 	white-space: nowrap;
