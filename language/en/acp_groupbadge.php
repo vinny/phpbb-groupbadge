@@ -43,6 +43,12 @@ $lang = array_merge($lang, [
 	'ACP_GROUPBADGE_ICON_NONE'				=> 'No icon',
 	'ACP_GROUPBADGE_ICON_FA'				=> 'Font Awesome',
 	'ACP_GROUPBADGE_ICON_IMAGE'				=> 'Local image',
+	'ACP_GROUPBADGE_ICON_POSITION'			=> 'Icon position',
+	'ACP_GROUPBADGE_ICON_POSITION_EXPLAIN'	=> 'Choose where the icon appears relative to the badge.',
+	'ACP_GROUPBADGE_ICON_POS_LEFT'			=> 'Inside, left of text',
+	'ACP_GROUPBADGE_ICON_POS_RIGHT'			=> 'Inside, right of text',
+	'ACP_GROUPBADGE_ICON_POS_OUTSIDE_LEFT'	=> 'Outside badge (left)',
+	'ACP_GROUPBADGE_ICON_POS_OUTSIDE_RIGHT'	=> 'Outside badge (right)',
 
 	'ACP_GROUPBADGE_FA_CLASS'				=> 'Font Awesome class',
 	'ACP_GROUPBADGE_FA_CLASS_EXPLAIN'		=> 'Enter a Font Awesome icon class, such as <code>fa-shield</code> or <code>fa-star</code>.',

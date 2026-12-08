@@ -160,6 +160,7 @@ class acp_controller
 				'BADGE_TEXT'		=> $badge ? $badge['badge_text'] : '',
 				'ICON_TYPE'			=> $badge ? $badge['icon_type'] : '',
 				'ICON_VALUE'		=> $badge ? $badge['icon_value'] : '',
+				'ICON_POSITION'		=> $badge ? $badge['icon_position'] : 'left',
 				'ICON_IMAGE_URL'	=> ($badge && $badge['icon_type'] === 'image' && $badge['icon_value'] !== '')
 					? $this->image_manager->get_image_url($badge['icon_value'])
 					: '',
@@ -203,6 +204,7 @@ class acp_controller
 			'icon_type'			=> $existing ? $existing['icon_type'] : 'fa',
 			'icon_value_fa'		=> ($existing && $existing['icon_type'] === 'fa') ? $existing['icon_value'] : '',
 			'icon_value_image'	=> ($existing && $existing['icon_type'] === 'image') ? $existing['icon_value'] : '',
+			'icon_position'		=> $existing ? $existing['icon_position'] : 'left',
 			'use_group_color'	=> $existing ? ($existing['bg_color'] === '') : true,
 			'bg_color'			=> ($existing && $existing['bg_color'] !== '') ? $existing['bg_color'] : $group_color,
 			'text_color'		=> $existing ? $existing['text_color'] : '#ffffff',
@@ -224,6 +226,7 @@ class acp_controller
 			$form_data['icon_type'] = $this->request->variable('icon_type', 'fa');
 			$form_data['icon_value_fa'] = trim($this->request->variable('icon_value_fa', ''));
 			$form_data['icon_value_image'] = $this->request->variable('icon_value_image', '');
+			$form_data['icon_position'] = $this->request->variable('icon_position', 'left');
 			$form_data['use_group_color'] = (bool) $this->request->variable('use_group_color', 0);
 			$form_data['bg_color'] = trim($this->request->variable('bg_color', $group_color));
 			$form_data['text_color'] = trim($this->request->variable('text_color', '#ffffff'));
@@ -243,6 +246,11 @@ class acp_controller
 			if (!in_array($form_data['icon_type'], ['none', 'fa', 'image'], true))
 			{
 				$errors[] = $this->language->lang('ACP_GROUPBADGE_ERROR_ICON_TYPE');
+			}
+
+			if (!in_array($form_data['icon_position'], ['left', 'right', 'outside_left', 'outside_right'], true))
+			{
+				$form_data['icon_position'] = 'left';
 			}
 
 			$icon_value = '';
@@ -334,6 +342,7 @@ class acp_controller
 					'badge_text'	=> $form_data['badge_text'],
 					'icon_type'		=> $form_data['icon_type'],
 					'icon_value'	=> $icon_value,
+					'icon_position'	=> $form_data['icon_position'],
 					'bg_color'		=> $bg_color,
 					'text_color'	=> $form_data['text_color'],
 					'font_family'	=> $form_data['font_family'],
@@ -375,6 +384,7 @@ class acp_controller
 			'ICON_TYPE'			=> $form_data['icon_type'],
 			'ICON_VALUE_FA'		=> $form_data['icon_value_fa'],
 			'ICON_VALUE_IMAGE'	=> $form_data['icon_value_image'],
+			'ICON_POSITION'		=> $form_data['icon_position'],
 			'ICON_IMAGE_URL'	=> ($form_data['icon_value_image'] !== '')
 				? $this->image_manager->get_image_url($form_data['icon_value_image'])
 				: '',

@@ -63,7 +63,7 @@ class badge_manager
 		{
 			$badges = [];
 
-			$sql = 'SELECT gb.group_id, gb.badge_text, gb.icon_type, gb.icon_value,
+			$sql = 'SELECT gb.group_id, gb.badge_text, gb.icon_type, gb.icon_value, gb.icon_position,
 					gb.bg_color, gb.text_color, gb.font_family, gb.border_radius, gb.enabled,
 					g.group_colour
 				FROM ' . $this->groupbadge_table . ' gb
@@ -79,6 +79,7 @@ class badge_manager
 					'badge_text'	=> (string) $row['badge_text'],
 					'icon_type'		=> (string) $row['icon_type'],
 					'icon_value'	=> (string) $row['icon_value'],
+					'icon_position'	=> !empty($row['icon_position']) ? (string) $row['icon_position'] : 'left',
 					'bg_color'		=> (string) $row['bg_color'],
 					'text_color'	=> (string) $row['text_color'],
 					'font_family'	=> (string) $row['font_family'],
@@ -182,6 +183,7 @@ class badge_manager
 			'badge_text'	=> (string) $data['badge_text'],
 			'icon_type'		=> (string) $data['icon_type'],
 			'icon_value'	=> (string) $data['icon_value'],
+			'icon_position'	=> isset($data['icon_position']) ? (string) $data['icon_position'] : 'left',
 			'bg_color'		=> (string) $data['bg_color'],
 			'text_color'	=> (string) $data['text_color'],
 			'font_family'	=> (string) $data['font_family'],

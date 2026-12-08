@@ -22,10 +22,11 @@
 		<div class="groupbadge-acp-preview-stage"
 			data-group-color="{{ GROUP_COLOR }}"
 			data-images-base="{{ IMAGES_BASE_URL }}">
-			<span id="groupbadge-live-preview" class="groupbadge-acp-badge"
-				style="background-color: {{ S_USE_GROUP_COLOR ? GROUP_COLOR : BG_COLOR }}; color: {{ TEXT_COLOR }}; border-radius: {{ BORDER_RADIUS }}px;{% if FONT_FAMILY %} font-family: {{ FONT_FAMILY }};{% endif %}">
-				<span id="groupbadge-preview-icon" class="groupbadge-acp-icon{% if (ICON_TYPE == 'fa' and ICON_VALUE_FA) or (ICON_TYPE == 'image' and ICON_IMAGE_URL) %}{% else %} groupbadge-acp-hidden{% endif %}">{% if ICON_TYPE == 'fa' and ICON_VALUE_FA %}<i class="icon {{ ICON_VALUE_FA }}" aria-hidden="true"></i>{% elseif ICON_TYPE == 'image' and ICON_IMAGE_URL %}<img src="{{ ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">{% endif %}</span>
-				<span id="groupbadge-preview-text">{{ BADGE_TEXT ?: GROUP_NAME }}</span>
+			<span id="groupbadge-preview-wrap" class="groupbadge-acp-wrap">
+				<span id="groupbadge-live-preview" class="groupbadge-acp-badge"
+					style="background-color: {{ S_USE_GROUP_COLOR ? GROUP_COLOR : BG_COLOR }}; color: {{ TEXT_COLOR }}; border-radius: {{ BORDER_RADIUS }}px;{% if FONT_FAMILY %} font-family: {{ FONT_FAMILY }};{% endif %}">
+					<span id="groupbadge-preview-text">{{ BADGE_TEXT ?: GROUP_NAME }}</span>
+				</span>
 			</span>
 		</div>
 	</fieldset>
@@ -54,6 +55,18 @@
 						<option value="none"{% if ICON_TYPE == 'none' %} selected{% endif %}>{{ lang('ACP_GROUPBADGE_ICON_NONE') }}</option>
 						<option value="fa"{% if ICON_TYPE == 'fa' %} selected{% endif %}>{{ lang('ACP_GROUPBADGE_ICON_FA') }}</option>
 						<option value="image"{% if ICON_TYPE == 'image' %} selected{% endif %}>{{ lang('ACP_GROUPBADGE_ICON_IMAGE') }}</option>
+					</select>
+				</dd>
+			</dl>
+
+			<dl class="groupbadge-acp-field-position{% if ICON_TYPE == 'none' %} groupbadge-acp-hidden{% endif %}">
+				<dt><label for="icon_position">{{ lang('ACP_GROUPBADGE_ICON_POSITION') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_ICON_POSITION_EXPLAIN') }}</span></dt>
+				<dd>
+					<select id="icon_position" name="icon_position">
+						<option value="left"{% if ICON_POSITION == 'left' %} selected{% endif %}>{{ lang('ACP_GROUPBADGE_ICON_POS_LEFT') }}</option>
+						<option value="right"{% if ICON_POSITION == 'right' %} selected{% endif %}>{{ lang('ACP_GROUPBADGE_ICON_POS_RIGHT') }}</option>
+						<option value="outside_left"{% if ICON_POSITION == 'outside_left' %} selected{% endif %}>{{ lang('ACP_GROUPBADGE_ICON_POS_OUTSIDE_LEFT') }}</option>
+						<option value="outside_right"{% if ICON_POSITION == 'outside_right' %} selected{% endif %}>{{ lang('ACP_GROUPBADGE_ICON_POS_OUTSIDE_RIGHT') }}</option>
 					</select>
 				</dd>
 			</dl>
@@ -155,14 +168,40 @@
 					</td>
 					<td>
 						{% if group.S_CONFIGURED %}
-							<span class="groupbadge-acp-badge"
-								style="background-color: {{ group.BG_COLOR }}; color: {{ group.TEXT_COLOR }}; border-radius: {{ group.BORDER_RADIUS }};{% if group.FONT_FAMILY %} font-family: {{ group.FONT_FAMILY }};{% endif %}">
-								{% if group.ICON_TYPE == 'fa' and group.ICON_VALUE %}
-									<i class="icon {{ group.ICON_VALUE }}" aria-hidden="true"></i>
-								{% elseif group.ICON_TYPE == 'image' and group.ICON_IMAGE_URL %}
-									<img src="{{ group.ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">
+							{% set has_icon = (group.ICON_TYPE == 'fa' and group.ICON_VALUE) or (group.ICON_TYPE == 'image' and group.ICON_IMAGE_URL) %}
+							<span class="groupbadge-acp-wrap">
+								{% if has_icon and group.ICON_POSITION == 'outside_left' %}
+									{% if group.ICON_TYPE == 'fa' %}
+										<i class="icon {{ group.ICON_VALUE }} groupbadge-acp-icon-outside" style="color: {{ group.BG_COLOR }};" aria-hidden="true"></i>
+									{% else %}
+										<img src="{{ group.ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">
+									{% endif %}
 								{% endif %}
-								<span>{{ group.BADGE_TEXT }}</span>
+								<span class="groupbadge-acp-badge"
+									style="background-color: {{ group.BG_COLOR }}; color: {{ group.TEXT_COLOR }}; border-radius: {{ group.BORDER_RADIUS }};{% if group.FONT_FAMILY %} font-family: {{ group.FONT_FAMILY }};{% endif %}">
+									{% if has_icon and group.ICON_POSITION == 'left' %}
+										{% if group.ICON_TYPE == 'fa' %}
+											<i class="icon {{ group.ICON_VALUE }}" aria-hidden="true"></i>
+										{% else %}
+											<img src="{{ group.ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">
+										{% endif %}
+									{% endif %}
+									<span>{{ group.BADGE_TEXT }}</span>
+									{% if has_icon and group.ICON_POSITION == 'right' %}
+										{% if group.ICON_TYPE == 'fa' %}
+											<i class="icon {{ group.ICON_VALUE }}" aria-hidden="true"></i>
+										{% else %}
+											<img src="{{ group.ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">
+										{% endif %}
+									{% endif %}
+								</span>
+								{% if has_icon and group.ICON_POSITION == 'outside_right' %}
+									{% if group.ICON_TYPE == 'fa' %}
+										<i class="icon {{ group.ICON_VALUE }} groupbadge-acp-icon-outside" style="color: {{ group.BG_COLOR }};" aria-hidden="true"></i>
+									{% else %}
+										<img src="{{ group.ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">
+									{% endif %}
+								{% endif %}
 							</span>
 						{% else %}
 							<span class="groupbadge-acp-muted">{{ lang('ACP_GROUPBADGE_NOT_SET') }}</span>

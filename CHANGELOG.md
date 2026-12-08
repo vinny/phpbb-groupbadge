@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Event listener (`event/listener.php`) replacing user and group ranks (`core.get_user_rank_after`, `core.get_group_rank_after`) with active default-group badges and handling cache/record cleanup on group updates and deletions.
 - Frontend template event (`styles/all/template/event/overall_header_head_append.html`) loading the badge stylesheet across all styles.
 - Scoped, responsive badge stylesheet (`styles/all/theme/groupbadge.css`) with Font Awesome and local image icon support.
+- Icon position option (`icon_position` via `migrations/v100_add_icon_position.php`) supporting inside left, inside right, outside left, and outside right of the badge.
 
 ### Changed
 

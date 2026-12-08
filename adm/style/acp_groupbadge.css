@@ -18,6 +18,13 @@
 	padding: 12px 10px;
 }
 
+.groupbadge-acp-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	vertical-align: middle;
+}
+
 .groupbadge-acp-badge {
 	display: inline-flex;
 	align-items: center;
@@ -31,20 +38,17 @@
 	vertical-align: middle;
 }
 
-.groupbadge-acp-icon {
-	display: inline-flex;
-	align-items: center;
-}
-
-.groupbadge-acp-icon:empty {
-	display: none;
-}
-
-.groupbadge-acp-badge .icon {
+.groupbadge-acp-badge .icon,
+.groupbadge-acp-icon-outside {
 	padding: 0;
 	margin: 0;
 	width: auto;
 	line-height: 1;
+	flex-shrink: 0;
+}
+
+.groupbadge-acp-icon-outside {
+	font-size: 13px;
 }
 
 .groupbadge-acp-img {

@@ -133,22 +133,42 @@ class badge_renderer
 			$styles[] = 'font-family: ' . $font_family;
 		}
 
-		$icon_html = $this->render_icon($badge);
+		$icon_position = $this->sanitize_icon_position(isset($badge['icon_position']) ? $badge['icon_position'] : 'left');
+		$is_outside = ($icon_position === 'outside_left' || $icon_position === 'outside_right');
+		$icon_html = $this->render_icon($badge, $is_outside, $bg_color);
 		$text_html = '<span class="groupbadge-text">' . htmlspecialchars($badge['badge_text'], ENT_QUOTES, 'UTF-8') . '</span>';
+		$style_attr = htmlspecialchars(implode('; ', $styles) . ';', ENT_QUOTES, 'UTF-8');
 
-		return '<span class="groupbadge groupbadge-group-' . $group_id . '" style="' . htmlspecialchars(implode('; ', $styles) . ';', ENT_QUOTES, 'UTF-8') . '">'
-			. $icon_html
-			. $text_html
+		if ($is_outside && $icon_html !== '')
+		{
+			$badge_html = '<span class="groupbadge groupbadge-group-' . $group_id . '" style="' . $style_attr . '">'
+				. $text_html
+				. '</span>';
+
+			if ($icon_position === 'outside_right')
+			{
+				return '<span class="groupbadge-wrap">' . $badge_html . $icon_html . '</span>';
+			}
+
+			return '<span class="groupbadge-wrap">' . $icon_html . $badge_html . '</span>';
+		}
+
+		$inner_html = ($icon_position === 'right') ? ($text_html . $icon_html) : ($icon_html . $text_html);
+
+		return '<span class="groupbadge groupbadge-group-' . $group_id . '" style="' . $style_attr . '">'
+			. $inner_html
 			. '</span>';
 	}
 
 	/**
 	* Render the icon HTML (Font Awesome or local image) if configured.
 	*
-	* @param array $badge
+	* @param array  $badge
+	* @param bool   $is_outside Whether the icon is rendered outside the badge pill
+	* @param string $bg_color   Resolved badge background color (used to tint outside FA icons)
 	* @return string
 	*/
-	protected function render_icon(array $badge)
+	protected function render_icon(array $badge, $is_outside = false, $bg_color = self::DEFAULT_BG_COLOR)
 	{
 		$icon_type = isset($badge['icon_type']) ? (string) $badge['icon_type'] : 'none';
 		$icon_value = isset($badge['icon_value']) ? trim((string) $badge['icon_value']) : '';
@@ -159,17 +179,34 @@ class badge_renderer
 
 			if ($fa_classes !== '')
 			{
-				return '<i class="icon ' . htmlspecialchars($fa_classes, ENT_QUOTES, 'UTF-8') . ' groupbadge-icon" aria-hidden="true"></i>';
+				$extra_class = $is_outside ? ' groupbadge-icon groupbadge-icon-outside' : ' groupbadge-icon';
+				$style = $is_outside ? ' style="color: ' . htmlspecialchars($bg_color, ENT_QUOTES, 'UTF-8') . ';"' : '';
+
+				return '<i class="icon ' . htmlspecialchars($fa_classes, ENT_QUOTES, 'UTF-8') . $extra_class . '"' . $style . ' aria-hidden="true"></i>';
 			}
 		}
 		else if ($icon_type === 'image' && $icon_value !== '' && $this->image_manager->is_valid_filename($icon_value))
 		{
 			$src = $this->path_helper->update_web_root_path($this->root_path . ext::IMAGES_DIR . '/' . $icon_value);
+			$img_class = $is_outside ? 'groupbadge-img groupbadge-img-outside' : 'groupbadge-img';
 
-			return '<img src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '" alt="" class="groupbadge-img" />';
+			return '<img src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '" alt="" class="' . $img_class . '" />';
 		}
 
 		return '';
+	}
+
+	/**
+	* Sanitize the icon position value.
+	*
+	* @param string $position
+	* @return string
+	*/
+	protected function sanitize_icon_position($position)
+	{
+		$allowed = ['left', 'right', 'outside_left', 'outside_right'];
+
+		return in_array($position, $allowed, true) ? $position : 'left';
 	}
 
 	/**

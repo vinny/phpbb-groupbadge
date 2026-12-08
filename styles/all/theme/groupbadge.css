@@ -1,3 +1,11 @@
+.groupbadge-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	max-width: 100%;
+	vertical-align: middle;
+}
+
 .groupbadge {
 	display: inline-flex;
 	align-items: center;
@@ -17,17 +25,26 @@
 	text-overflow: ellipsis;
 }
 
-.groupbadge .groupbadge-icon {
+.groupbadge .groupbadge-icon,
+.groupbadge-wrap .groupbadge-icon-outside {
 	padding: 0;
 	margin: 0;
 	width: auto;
 	font-size: 12px;
 	line-height: 1;
 	flex-shrink: 0;
+}
+
+.groupbadge .groupbadge-icon {
 	color: inherit;
 }
 
-.groupbadge .groupbadge-img {
+.groupbadge-wrap .groupbadge-icon-outside {
+	font-size: 13px;
+}
+
+.groupbadge .groupbadge-img,
+.groupbadge-wrap .groupbadge-img-outside {
 	display: inline-block;
 	width: 14px;
 	height: 14px;
@@ -43,8 +60,13 @@
 	text-overflow: ellipsis;
 }
 
-.postprofile dd.profile-rank .groupbadge {
+.postprofile dd.profile-rank .groupbadge,
+.postprofile dd.profile-rank .groupbadge-wrap {
 	margin-top: 2px;
+}
+
+.postprofile dd.profile-rank .groupbadge-wrap .groupbadge {
+	margin-top: 0;
 }
 
 table.table1 span.rank-img .groupbadge {
@@ -53,17 +75,23 @@ table.table1 span.rank-img .groupbadge {
 }
 
 @media (max-width: 700px) {
+	.groupbadge-wrap {
+		gap: 4px;
+	}
+
 	.groupbadge {
 		gap: 4px;
 		padding: 2px 8px;
 		font-size: 10px;
 	}
 
-	.groupbadge .groupbadge-icon {
+	.groupbadge .groupbadge-icon,
+	.groupbadge-wrap .groupbadge-icon-outside {
 		font-size: 11px;
 	}
 
-	.groupbadge .groupbadge-img {
+	.groupbadge .groupbadge-img,
+	.groupbadge-wrap .groupbadge-img-outside {
 		width: 12px;
 		height: 12px;
 		max-width: 12px;
@@ -72,7 +100,12 @@ table.table1 span.rank-img .groupbadge {
 }
 
 @media (max-width: 550px) {
-	.postprofile dd.profile-rank .groupbadge {
+	.postprofile dd.profile-rank .groupbadge,
+	.postprofile dd.profile-rank .groupbadge-wrap {
 		margin-top: 4px;
+	}
+
+	.postprofile dd.profile-rank .groupbadge-wrap .groupbadge {
+		margin-top: 0;
 	}
 }
