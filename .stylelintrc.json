@@ -1,0 +1,12 @@
+{
+	"extends": "stylelint-config-standard",
+	"ignoreFiles": [
+		"vendor/**",
+		"node_modules/**"
+	],
+	"rules": {
+		"selector-class-pattern": null,
+		"custom-property-pattern": null,
+		"import-notation": "string"
+	}
+}

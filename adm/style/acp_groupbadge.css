@@ -117,8 +117,8 @@ fieldset dl.groupbadge-acp-font-row::after {
 	padding: 5px 10px;
 	border: 1px solid #b4bac0;
 	border-radius: 3px;
-	background: #ffffff;
-	color: #333333;
+	background: #fff;
+	color: #333;
 	font-size: 13px;
 	text-align: left;
 	cursor: pointer;
@@ -133,7 +133,7 @@ fieldset dl.groupbadge-acp-font-row::after {
 .groupbadge-acp-font-caret {
 	margin-left: 8px;
 	font-size: 11px;
-	color: #666666;
+	color: #666;
 }
 
 .groupbadge-acp-font-list {
@@ -149,14 +149,14 @@ fieldset dl.groupbadge-acp-font-row::after {
 	overflow-y: auto;
 	border: 1px solid #b4bac0;
 	border-radius: 3px;
-	background: #ffffff;
-	box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+	background: #fff;
+	box-shadow: 0 3px 8px rgb(0 0 0 / 12%);
 }
 
 .groupbadge-acp-font-option {
 	padding: 6px 10px;
 	font-size: 13px;
-	color: #333333;
+	color: #333;
 	cursor: pointer;
 }
 
@@ -168,7 +168,7 @@ fieldset dl.groupbadge-acp-font-row::after {
 
 .groupbadge-acp-font-option.is-selected {
 	background: #105289;
-	color: #ffffff;
+	color: #fff;
 }
 
 .groupbadge-acp-table th.groupbadge-acp-center,
@@ -188,7 +188,7 @@ fieldset dl.groupbadge-acp-font-row::after {
 }
 
 .groupbadge-acp-icon-enabled {
-	color: #228822;
+	color: #282;
 	font-size: 16px;
 }
 
@@ -202,7 +202,7 @@ fieldset dl.groupbadge-acp-font-row::after {
 }
 
 .groupbadge-acp-status-active {
-	color: #228822;
+	color: #282;
 	font-weight: 700;
 }
 
@@ -229,7 +229,7 @@ fieldset dl.groupbadge-acp-font-row::after {
 }
 
 .groupbadge-acp-upload-status.is-success {
-	color: #228822;
+	color: #282;
 }
 
 .groupbadge-acp-upload-status.is-error {

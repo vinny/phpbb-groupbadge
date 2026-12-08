@@ -81,21 +81,21 @@
 	margin-top: 4px;
 }
 
-.postprofile dd.profile-rank .groupbadge-wrap .groupbadge {
-	margin-top: 0;
-}
-
 table.table1 span.rank-img .groupbadge {
 	padding: 0.25em 0.9em;
 }
 
-@media (max-width: 700px) {
+.postprofile dd.profile-rank .groupbadge-wrap .groupbadge {
+	margin-top: 0;
+}
+
+@media (width <= 700px) {
 	.groupbadge {
 		padding: 0.28em 0.95em;
 	}
 }
 
-@media (max-width: 550px) {
+@media (width <= 550px) {
 	.postprofile dd.profile-rank .groupbadge,
 	.postprofile dd.profile-rank .groupbadge-wrap {
 		margin-top: 4px;

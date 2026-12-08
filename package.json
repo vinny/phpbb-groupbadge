@@ -1,0 +1,18 @@
+{
+	"name": "vinny-groupbadge",
+	"version": "1.0.0-dev",
+	"description": "Group Badge extension for phpBB 3.3.x",
+	"private": true,
+	"license": "GPL-2.0-only",
+	"type": "commonjs",
+	"scripts": {
+		"lint": "npm run lint:js && npm run lint:css",
+		"lint:js": "npx eslint .",
+		"lint:css": "npx stylelint \"**/*.css\""
+	},
+	"devDependencies": {
+		"eslint": "^10.7.0",
+		"stylelint": "^17.14.0",
+		"stylelint-config-standard": "^40.0.0"
+	}
+}
