@@ -13,7 +13,7 @@ namespace vinny\groupbadge\service;
 use vinny\groupbadge\ext;
 
 /**
-* Manages badge icon image uploads and files in /images/groupbadge/.
+* Manages badge icon image uploads and files in /images/vinny_groupbadge/.
 */
 class image_manager
 {
@@ -51,7 +51,7 @@ class image_manager
 	}
 
 	/**
-	* Ensure /images/groupbadge/ exists and contains an index.htm file.
+	* Ensure /images/vinny_groupbadge/ exists and contains an index.htm file.
 	*
 	* @throws \phpbb\filesystem\exception\filesystem_exception
 	* @return void
@@ -68,12 +68,12 @@ class image_manager
 		$index_path = $storage_path . '/index.htm';
 		if (!$this->filesystem->exists($index_path))
 		{
-			$this->filesystem->dump_file($index_path, '');
+			$this->filesystem->touch($index_path);
 		}
 	}
 
 	/**
-	* Upload a badge icon image to /images/groupbadge/.
+	* Upload a badge icon image to /images/vinny_groupbadge/.
 	*
 	* @param string $form_name Form field name
 	* @throws \phpbb\exception\runtime_exception
@@ -104,7 +104,7 @@ class image_manager
 	}
 
 	/**
-	* List valid image filenames currently stored in /images/groupbadge/.
+	* List valid image filenames currently stored in /images/vinny_groupbadge/.
 	*
 	* @return array
 	*/
@@ -139,7 +139,7 @@ class image_manager
 	}
 
 	/**
-	* Delete an image from /images/groupbadge/ if it exists and has a valid filename.
+	* Delete an image from /images/vinny_groupbadge/ if it exists and has a valid filename.
 	*
 	* @param string $filename
 	* @return bool True if removed, false otherwise
@@ -183,7 +183,7 @@ class image_manager
 	}
 
 	/**
-	* Check whether a given image filename exists in /images/groupbadge/.
+	* Check whether a given image filename exists in /images/vinny_groupbadge/.
 	*
 	* @param string $filename
 	* @return bool

@@ -19,7 +19,7 @@ class ext extends \phpbb\extension\base
 {
 	const PHPBB_MIN_VERSION = '3.3.0';
 	const PHP_MIN_VERSION = '7.2.0';
-	const IMAGES_DIR = 'images/groupbadge';
+	const IMAGES_DIR = 'images/vinny_groupbadge';
 
 	/**
 	* Check whether the extension can be enabled.
@@ -35,7 +35,7 @@ class ext extends \phpbb\extension\base
 	}
 
 	/**
-	* Create the /images/groupbadge/ directory and index.htm file when enabling.
+	* Create the /images/vinny_groupbadge/ directory and index.htm file when enabling.
 	*
 	* @param mixed $old_state State returned by previous call of this method
 	* @return mixed Returns false after last step, otherwise temporary state
@@ -45,21 +45,12 @@ class ext extends \phpbb\extension\base
 		if ($old_state === false)
 		{
 			$filesystem = $this->container->get('filesystem');
-			$root_path = $this->container->getParameter('core.root_path');
-			$images_path = $root_path . self::IMAGES_DIR;
+			$images_path = $this->container->getParameter('core.root_path') . self::IMAGES_DIR;
 
 			try
 			{
-				if (!$filesystem->exists($images_path))
-				{
-					$filesystem->mkdir($images_path, 0755);
-				}
-
-				$index_file = $images_path . '/index.htm';
-				if (!$filesystem->exists($index_file))
-				{
-					$filesystem->dump_file($index_file, '');
-				}
+				$filesystem->mkdir($images_path, 0755);
+				$filesystem->touch($images_path . '/index.htm');
 			}
 			catch (filesystem_exception $e)
 			{
@@ -74,9 +65,40 @@ class ext extends \phpbb\extension\base
 				);
 			}
 
-			return 'groupbadge-images';
+			return 'added_vinny_groupbadge_dir';
 		}
 
 		return parent::enable_step($old_state);
+	}
+
+	/**
+	* Remove the /images/vinny_groupbadge/ directory when deleting extension data.
+	*
+	* @param mixed $old_state State returned by previous call of this method
+	* @return mixed Returns false after last step, otherwise temporary state
+	*/
+	public function purge_step($old_state)
+	{
+		if ($old_state === false)
+		{
+			$filesystem = $this->container->get('filesystem');
+			$images_path = $this->container->getParameter('core.root_path') . self::IMAGES_DIR;
+
+			try
+			{
+				if ($filesystem->exists($images_path))
+				{
+					$filesystem->remove($images_path);
+				}
+			}
+			catch (filesystem_exception $e)
+			{
+				// Intentionally ignored so extension data purge can complete.
+			}
+
+			return 'removed_vinny_groupbadge_dir';
+		}
+
+		return parent::purge_step($old_state);
 	}
 }

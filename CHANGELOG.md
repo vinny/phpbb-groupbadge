@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Allowed selecting server-uploaded `.svg` files under **Existing image** while keeping web uploads restricted to GIF, JPG, PNG, and WebP.
 - Replaced the free-text font family input with a visual dropdown list displaying each web-safe font in its own typeface.
 - Refined badge pill proportions (`min-height: 24px`, `padding: 4px 14px`, `12px` bold centered text) and scaled outside icons to match the badge height.
+- Prefixed the uploaded images directory to `/images/vinny_groupbadge/`, switched `index.htm` creation to `$filesystem->touch()`, and added `purge_step()` in `ext.php` to remove the directory when deleting extension data.
 
 ### Fixed
 
