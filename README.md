@@ -1,4 +1,4 @@
-# Group Badge
+# Group Badge [![Tests](https://github.com/vinny/phpbb-groupbadge/actions/workflows/tests.yml/badge.svg)](https://github.com/vinny/phpbb-groupbadge/actions/workflows/tests.yml)
 
 Group Badge is a phpBB 3.3.x extension that replaces standard user ranks (title and image) with custom CSS badges linked to each user’s default group.
 
