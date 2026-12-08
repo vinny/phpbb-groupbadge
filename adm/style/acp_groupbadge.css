@@ -171,13 +171,30 @@ fieldset dl.groupbadge-acp-font-row::after {
 	color: #ffffff;
 }
 
+.groupbadge-acp-table th.groupbadge-acp-center,
+.groupbadge-acp-table td.groupbadge-acp-center {
+	text-align: center;
+	vertical-align: middle;
+}
+
 .groupbadge-acp-actions-col {
-	text-align: right;
 	white-space: nowrap;
 }
 
-.rtl .groupbadge-acp-actions-col {
-	text-align: left;
+.groupbadge-acp-actions-col a {
+	display: inline-block;
+	margin: 0 3px;
+	vertical-align: middle;
+}
+
+.groupbadge-acp-icon-enabled {
+	color: #228822;
+	font-size: 16px;
+}
+
+.groupbadge-acp-icon-disabled {
+	color: #bc2a4d;
+	font-size: 16px;
 }
 
 .groupbadge-acp-muted {

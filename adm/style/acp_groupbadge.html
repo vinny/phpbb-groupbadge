@@ -166,8 +166,6 @@
 			{{ S_FORM_TOKEN }}
 		</fieldset>
 	</form>
-
-	{% INCLUDEJS '@vinny_groupbadge/acp_groupbadge.js' %}
 {% else %}
 	<h1>{{ lang('ACP_GROUPBADGE_TITLE') }}</h1>
 	<p>{{ lang('ACP_GROUPBADGE_EXPLAIN') }}</p>
@@ -176,9 +174,9 @@
 		<thead>
 			<tr>
 				<th>{{ lang('ACP_GROUPBADGE_GROUP') }}</th>
-				<th>{{ lang('ACP_GROUPBADGE_PREVIEW') }}</th>
-				<th>{{ lang('ACP_GROUPBADGE_STATUS') }}</th>
-				<th class="groupbadge-acp-actions-col">{{ lang('ACP_GROUPBADGE_ACTIONS') }}</th>
+				<th class="groupbadge-acp-center">{{ lang('ACP_GROUPBADGE_PREVIEW') }}</th>
+				<th class="groupbadge-acp-center">{{ lang('ACP_GROUPBADGE_STATUS') }}</th>
+				<th class="groupbadge-acp-center groupbadge-acp-actions-col">{{ lang('ACP_GROUPBADGE_ACTIONS') }}</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -187,7 +185,7 @@
 					<td>
 						<strong style="color: {{ group.GROUP_COLOR }};">{{ group.GROUP_NAME }}</strong>
 					</td>
-					<td>
+					<td class="groupbadge-acp-center groupbadge-acp-preview-cell">
 						{% if group.S_CONFIGURED %}
 							{% set has_icon = (group.ICON_TYPE == 'fa' and group.ICON_VALUE) or (group.ICON_TYPE == 'image' and group.ICON_IMAGE_URL) %}
 							<span class="groupbadge-acp-wrap" style="font-size: {{ group.FONT_SIZE }}px;">
@@ -228,7 +226,7 @@
 							<span class="groupbadge-acp-muted">{{ lang('ACP_GROUPBADGE_NOT_SET') }}</span>
 						{% endif %}
 					</td>
-					<td>
+					<td class="groupbadge-acp-center groupbadge-acp-status-cell">
 						{% if group.S_CONFIGURED %}
 							{% if group.S_ENABLED %}
 								<span class="groupbadge-acp-status-active">{{ lang('ACP_GROUPBADGE_ACTIVE') }}</span>
@@ -239,13 +237,11 @@
 							<span class="groupbadge-acp-muted">&mdash;</span>
 						{% endif %}
 					</td>
-					<td class="groupbadge-acp-actions-col">
-						<a href="{{ group.U_EDIT }}">{{ group.S_CONFIGURED ? lang('EDIT') : lang('ACP_GROUPBADGE_CONFIGURE') }}</a>
+					<td class="groupbadge-acp-center groupbadge-acp-actions-col actions">
+						<a href="{{ group.U_EDIT }}" class="groupbadge-acp-edit-link" title="{{ (group.S_CONFIGURED ? lang('EDIT') : lang('ACP_GROUPBADGE_CONFIGURE'))|e('html_attr') }}">{{ ICON_EDIT }}</a>
 						{% if group.S_CONFIGURED %}
-							&bull;
-							<a href="{{ group.U_TOGGLE }}">{{ group.S_ENABLED ? lang('DISABLE') : lang('ENABLE') }}</a>
-							&bull;
-							<a href="{{ group.U_DELETE }}">{{ lang('DELETE') }}</a>
+							<a href="{{ group.U_TOGGLE }}" class="groupbadge-acp-toggle-link" data-ajax="groupbadge_toggle" title="{{ (group.S_ENABLED ? lang('DISABLE') : lang('ENABLE'))|e('html_attr') }}"><i class="icon {{ group.S_ENABLED ? 'fa-toggle-on groupbadge-acp-icon-enabled' : 'fa-toggle-off groupbadge-acp-icon-disabled' }} fa-fw" aria-hidden="true"></i></a>
+							<a href="{{ group.U_DELETE }}" class="groupbadge-acp-delete-link" data-ajax="groupbadge_delete" title="{{ lang('DELETE')|e('html_attr') }}">{{ ICON_DELETE }}</a>
 						{% endif %}
 					</td>
 				</tr>
@@ -253,5 +249,7 @@
 		</tbody>
 	</table>
 {% endif %}
+
+{% INCLUDEJS '@vinny_groupbadge/acp_groupbadge.js' %}
 
 {% include 'overall_footer.html' %}

@@ -520,6 +520,18 @@ class acp_controller
 			[$group['group_display_name']]
 		);
 
+		if ($this->request->is_ajax())
+		{
+			$json_response = new \phpbb\json_response();
+			$json_response->send([
+				'success'		=> true,
+				'enabled'		=> $new_state,
+				'status_text'	=> $this->language->lang($new_state ? 'ACP_GROUPBADGE_ACTIVE' : 'ACP_GROUPBADGE_INACTIVE'),
+				'toggle_title'	=> $this->language->lang($new_state ? 'DISABLE' : 'ENABLE'),
+				'href'			=> html_entity_decode($this->u_action) . '&action=toggle&group_id=' . (int) $group_id . '&hash=' . generate_link_hash('groupbadge_toggle_' . $group_id),
+			]);
+		}
+
 		meta_refresh(0, $this->u_action);
 		trigger_error($this->language->lang($new_state ? 'ACP_GROUPBADGE_ENABLED' : 'ACP_GROUPBADGE_DISABLED') . adm_back_link($this->u_action));
 	}
@@ -554,6 +566,18 @@ class acp_controller
 				false,
 				[$group['group_display_name']]
 			);
+
+			if ($this->request->is_ajax())
+			{
+				$json_response = new \phpbb\json_response();
+				$json_response->send([
+					'MESSAGE_TITLE'		=> $this->language->lang('INFORMATION'),
+					'MESSAGE_TEXT'		=> $this->language->lang('ACP_GROUPBADGE_DELETED'),
+					'SUCCESS'			=> true,
+					'NOT_SET_TEXT'		=> $this->language->lang('ACP_GROUPBADGE_NOT_SET'),
+					'CONFIGURE_TEXT'	=> $this->language->lang('ACP_GROUPBADGE_CONFIGURE'),
+				]);
+			}
 
 			trigger_error($this->language->lang('ACP_GROUPBADGE_DELETED') . adm_back_link($this->u_action));
 		}

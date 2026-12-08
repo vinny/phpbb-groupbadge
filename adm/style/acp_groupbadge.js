@@ -1,5 +1,65 @@
-(function() {
+(function($) {
 	'use strict';
+
+	if (typeof phpbb !== 'undefined' && typeof phpbb.add_ajax_callback === 'function') {
+		phpbb.add_ajax_callback('groupbadge_toggle', function(res) {
+			if (!res || !res.success) {
+				return;
+			}
+
+			var $link = $(this);
+			var $row = $link.closest('tr');
+			var $icon = $link.find('i.icon');
+			var $statusCell = $row.find('.groupbadge-acp-status-cell');
+
+			if (res.href) {
+				$link.attr('href', res.href);
+			}
+			if (res.toggle_title) {
+				$link.attr('title', res.toggle_title);
+			}
+
+			$icon
+				.toggleClass('fa-toggle-on groupbadge-acp-icon-enabled', !!res.enabled)
+				.toggleClass('fa-toggle-off groupbadge-acp-icon-disabled', !res.enabled);
+
+			if ($statusCell.length) {
+				var $statusSpan = $('<span>')
+					.addClass(res.enabled ? 'groupbadge-acp-status-active' : 'groupbadge-acp-status-inactive')
+					.text(res.status_text || '');
+				$statusCell.empty().append($statusSpan);
+			}
+		});
+
+		phpbb.add_ajax_callback('groupbadge_delete', function(res) {
+			if (!res || !res.SUCCESS) {
+				return;
+			}
+
+			var $row = $(this).closest('tr');
+			var $previewCell = $row.find('.groupbadge-acp-preview-cell');
+			var $statusCell = $row.find('.groupbadge-acp-status-cell');
+			var $editLink = $row.find('.groupbadge-acp-edit-link');
+
+			if ($previewCell.length) {
+				$previewCell.empty().append(
+					$('<span>').addClass('groupbadge-acp-muted').text(res.NOT_SET_TEXT || '')
+				);
+			}
+
+			if ($statusCell.length) {
+				$statusCell.empty().append(
+					$('<span>').addClass('groupbadge-acp-muted').text('\u2014')
+				);
+			}
+
+			if ($editLink.length && res.CONFIGURE_TEXT) {
+				$editLink.attr('title', res.CONFIGURE_TEXT);
+			}
+
+			$row.find('.groupbadge-acp-toggle-link, .groupbadge-acp-delete-link').remove();
+		});
+	}
 
 	var stage = document.querySelector('.groupbadge-acp-preview-stage');
 	var previewWrap = document.getElementById('groupbadge-preview-wrap');
@@ -344,4 +404,4 @@
 
 	updateVisibility();
 	updatePreview();
-})();
+})(jQuery);
