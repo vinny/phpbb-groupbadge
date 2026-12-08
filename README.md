@@ -9,7 +9,7 @@ Group Badge is a phpBB 3.3.x extension that replaces standard user ranks (title 
 
 - Replaces both the rank title and rank image wherever phpBB displays user ranks.
 - Displays a badge based on the user’s default group, falling back to the standard rank when no badge is active for that group.
-- Supports custom badge text, Font Awesome icons or uploaded local images, custom background and text colors (defaulting to the group color), font family, and border radius.
+- Supports custom badge text, Font Awesome icons or uploaded local images, custom background and text colours (defaulting to the group colour), font family, and border radius.
 - Stores uploaded badge images in `/images/groupbadge/` at the board root.
 
 ## Requirements

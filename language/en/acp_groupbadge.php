@@ -21,7 +21,7 @@ if (empty($lang) || !is_array($lang))
 $lang = array_merge($lang, [
 	'ACP_GROUPBADGE_EXPLAIN'				=> 'Configure custom CSS badges for board groups. A user sees the badge assigned to their default group instead of their standard rank.',
 	'ACP_GROUPBADGE_EDIT_TITLE'				=> 'Configure badge for %s',
-	'ACP_GROUPBADGE_EDIT_EXPLAIN'			=> 'Customize the label, icon, colors, font, and shape for this group’s badge.',
+	'ACP_GROUPBADGE_EDIT_EXPLAIN'			=> 'Customise the label, icon, colours, font, and shape for this group’s badge.',
 
 	'ACP_GROUPBADGE_GROUP'					=> 'Group',
 	'ACP_GROUPBADGE_PREVIEW'				=> 'Preview',
@@ -58,12 +58,12 @@ $lang = array_merge($lang, [
 	'ACP_GROUPBADGE_IMAGE_UPLOAD'			=> 'Upload new image',
 	'ACP_GROUPBADGE_IMAGE_UPLOAD_EXPLAIN'	=> 'Upload a GIF, JPG, PNG, or WebP file to <code>/images/groupbadge/</code>. Uploading a new file replaces the selection above.',
 
-	'ACP_GROUPBADGE_USE_GROUP_COLOR'		=> 'Use group color',
-	'ACP_GROUPBADGE_USE_GROUP_COLOR_EXPLAIN'	=> 'Use this group’s default color (%s) as the badge background.',
-	'ACP_GROUPBADGE_BG_COLOR'				=> 'Background color',
-	'ACP_GROUPBADGE_BG_COLOR_EXPLAIN'		=> 'Choose a custom background color when not using the group color.',
-	'ACP_GROUPBADGE_TEXT_COLOR'				=> 'Text color',
-	'ACP_GROUPBADGE_TEXT_COLOR_EXPLAIN'		=> 'Choose a color for the badge label and Font Awesome icon.',
+	'ACP_GROUPBADGE_USE_GROUP_COLOR'		=> 'Use group colour',
+	'ACP_GROUPBADGE_USE_GROUP_COLOR_EXPLAIN'	=> 'Use this group’s default colour (%s) as the badge background.',
+	'ACP_GROUPBADGE_BG_COLOR'				=> 'Background colour',
+	'ACP_GROUPBADGE_BG_COLOR_EXPLAIN'		=> 'Choose a custom background colour when not using the group colour.',
+	'ACP_GROUPBADGE_TEXT_COLOR'				=> 'Text colour',
+	'ACP_GROUPBADGE_TEXT_COLOR_EXPLAIN'		=> 'Choose a colour for the badge label and Font Awesome icon.',
 	'ACP_GROUPBADGE_FONT_FAMILY'			=> 'Font family',
 	'ACP_GROUPBADGE_FONT_FAMILY_EXPLAIN'	=> 'Optional CSS font family, such as <code>Verdana, sans-serif</code>. Leave empty to inherit the board font.',
 	'ACP_GROUPBADGE_BORDER_RADIUS'			=> 'Border radius',
@@ -83,8 +83,8 @@ $lang = array_merge($lang, [
 	'ACP_GROUPBADGE_ERROR_FA_INVALID'		=> 'Enter a valid Font Awesome class name.',
 	'ACP_GROUPBADGE_ERROR_IMAGE_REQUIRED'	=> 'Select an existing image or upload a new one.',
 	'ACP_GROUPBADGE_ERROR_UPLOAD_DIR'		=> 'Could not write to the /images/groupbadge/ directory.',
-	'ACP_GROUPBADGE_ERROR_BG_COLOR'			=> 'Enter a valid hex background color (for example, #105289).',
-	'ACP_GROUPBADGE_ERROR_TEXT_COLOR'		=> 'Enter a valid hex text color (for example, #ffffff).',
+	'ACP_GROUPBADGE_ERROR_BG_COLOR'			=> 'Enter a valid hex background colour (for example, #105289).',
+	'ACP_GROUPBADGE_ERROR_TEXT_COLOR'		=> 'Enter a valid hex text colour (for example, #ffffff).',
 	'ACP_GROUPBADGE_ERROR_FONT_FAMILY'		=> 'Font family contains unsupported characters or exceeds 100 characters.',
 	'ACP_GROUPBADGE_ERROR_BORDER_RADIUS'	=> 'Enter a border radius between 0 and 100 pixels.',
 ]);
