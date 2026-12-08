@@ -3,7 +3,7 @@
 Group Badge is a phpBB 3.3.x extension that replaces standard user ranks (title and image) with custom CSS badges linked to each user’s default group.
 
 > [!NOTE]
-> This extension is currently in development (`1.0.0-dev`).
+> Current pre-release version: `1.0.0-a1`.
 
 ## Overview
 
@@ -24,6 +24,12 @@ Group Badge is a phpBB 3.3.x extension that replaces standard user ranks (title 
 3. Locate **Group Badge** under **Disabled Extensions** and click **Enable**.
 
 When enabled, the extension creates `/images/vinny_groupbadge/` (with a blank `index.htm`) and creates the `phpbb_groupbadge` database table. Disabling the extension preserves uploaded images; deleting extension data removes `/images/vinny_groupbadge/` along with the database table.
+
+## Support
+
+If you find this extension useful, you can support its development on Ko-fi:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/J3J51IS0BE)
 
 ## License
 

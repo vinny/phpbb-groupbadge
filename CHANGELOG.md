@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-a1] - 2026-12-08
+
 ### Added
 
 - Extension metadata (`composer.json`) and GPL-2.0 license (`license.txt`).

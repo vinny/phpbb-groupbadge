@@ -2,9 +2,8 @@
     "name": "vinny/groupbadge",
     "type": "phpbb-extension",
     "description": "Replaces standard phpBB user ranks with custom CSS badges based on each user’s default group.",
-    "homepage": "https://github.com/vinny/groupbadge",
-    "version": "1.0.0-dev",
-    "time": "2026-12-07",
+    "homepage": "https://github.com/vinny/phpbb-groupbadge",
+    "version": "1.0.0-a1",
     "keywords": [
         "phpbb",
         "extension",

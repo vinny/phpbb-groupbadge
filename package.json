@@ -1,6 +1,6 @@
 {
 	"name": "vinny-groupbadge",
-	"version": "1.0.0-dev",
+	"version": "1.0.0-a1",
 	"description": "Group Badge extension for phpBB 3.3.x",
 	"private": true,
 	"license": "GPL-2.0-only",
