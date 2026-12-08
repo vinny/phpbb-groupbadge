@@ -22,9 +22,9 @@
 		<div class="groupbadge-acp-preview-stage"
 			data-group-color="{{ GROUP_COLOR }}"
 			data-images-base="{{ IMAGES_BASE_URL }}">
-			<span id="groupbadge-preview-wrap" class="groupbadge-acp-wrap">
+			<span id="groupbadge-preview-wrap" class="groupbadge-acp-wrap" style="font-size: {{ FONT_SIZE }}px;">
 				<span id="groupbadge-live-preview" class="groupbadge-acp-badge"
-					style="background-color: {{ S_USE_GROUP_COLOR ? GROUP_COLOR : BG_COLOR }}; color: {{ TEXT_COLOR }}; border-radius: {{ BORDER_RADIUS }}px;{% if FONT_FAMILY %} font-family: {{ FONT_FAMILY }};{% endif %}">
+					style="background-color: {{ S_USE_GROUP_COLOR ? GROUP_COLOR : BG_COLOR }}; color: {{ TEXT_COLOR }}; font-size: {{ FONT_SIZE }}px; border-radius: {{ BORDER_RADIUS }}px;{% if FONT_FAMILY %} font-family: {{ FONT_FAMILY }};{% endif %}">
 					<span id="groupbadge-preview-text">{{ BADGE_TEXT ?: GROUP_NAME }}</span>
 				</span>
 			</span>
@@ -141,6 +141,11 @@
 			</dl>
 
 			<dl>
+				<dt><label for="font_size">{{ lang('ACP_GROUPBADGE_FONT_SIZE') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_FONT_SIZE_EXPLAIN') }}</span></dt>
+				<dd><input type="number" id="font_size" name="font_size" value="{{ FONT_SIZE }}" min="9" max="20" step="1" class="inputbox autowidth"> px</dd>
+			</dl>
+
+			<dl>
 				<dt><label for="border_radius">{{ lang('ACP_GROUPBADGE_BORDER_RADIUS') ~ lang('COLON') }}</label><br><span>{{ lang('ACP_GROUPBADGE_BORDER_RADIUS_EXPLAIN') }}</span></dt>
 				<dd><input type="number" id="border_radius" name="border_radius" value="{{ BORDER_RADIUS }}" min="0" max="100" step="1" class="inputbox autowidth"> px</dd>
 			</dl>
@@ -176,7 +181,7 @@
 					<td>
 						{% if group.S_CONFIGURED %}
 							{% set has_icon = (group.ICON_TYPE == 'fa' and group.ICON_VALUE) or (group.ICON_TYPE == 'image' and group.ICON_IMAGE_URL) %}
-							<span class="groupbadge-acp-wrap">
+							<span class="groupbadge-acp-wrap" style="font-size: {{ group.FONT_SIZE }}px;">
 								{% if has_icon and group.ICON_POSITION == 'outside_left' %}
 									{% if group.ICON_TYPE == 'fa' %}
 										<i class="icon {{ group.ICON_VALUE }} groupbadge-acp-icon-outside" style="color: {{ group.BG_COLOR }};" aria-hidden="true"></i>
@@ -185,7 +190,7 @@
 									{% endif %}
 								{% endif %}
 								<span class="groupbadge-acp-badge"
-									style="background-color: {{ group.BG_COLOR }}; color: {{ group.TEXT_COLOR }}; border-radius: {{ group.BORDER_RADIUS }};{% if group.FONT_FAMILY %} font-family: {{ group.FONT_FAMILY }};{% endif %}">
+									style="background-color: {{ group.BG_COLOR }}; color: {{ group.TEXT_COLOR }}; font-size: {{ group.FONT_SIZE }}px; border-radius: {{ group.BORDER_RADIUS }};{% if group.FONT_FAMILY %} font-family: {{ group.FONT_FAMILY }};{% endif %}">
 									{% if has_icon and group.ICON_POSITION == 'left' %}
 										{% if group.ICON_TYPE == 'fa' %}
 											<i class="icon {{ group.ICON_VALUE }}" aria-hidden="true"></i>

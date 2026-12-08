@@ -27,6 +27,7 @@
 	var fontCurrent = document.getElementById('groupbadge-font-current');
 	var fontList = document.getElementById('groupbadge-font-list');
 	var fontOptions = fontList ? fontList.querySelectorAll('.groupbadge-acp-font-option') : [];
+	var fontSizeInput = document.getElementById('font_size');
 	var borderRadiusInput = document.getElementById('border_radius');
 
 	var positionFields = document.querySelectorAll('.groupbadge-acp-field-position');
@@ -116,6 +117,17 @@
 			preview.style.fontFamily = fontFamilyInput.value.trim();
 		}
 
+		if (fontSizeInput) {
+			var size = parseInt(fontSizeInput.value, 10);
+			if (isNaN(size) || size < 9) {
+				size = 9;
+			} else if (size > 20) {
+				size = 20;
+			}
+			preview.style.fontSize = size + 'px';
+			previewWrap.style.fontSize = size + 'px';
+		}
+
 		if (borderRadiusInput) {
 			var radius = parseInt(borderRadiusInput.value, 10);
 			if (isNaN(radius) || radius < 0) {
@@ -157,7 +169,7 @@
 		});
 	}
 
-	var liveInputs = [badgeTextInput, iconPositionSelect, faInput, imageSelect, bgColorInput, textColorInput, fontFamilyInput, borderRadiusInput];
+	var liveInputs = [badgeTextInput, iconPositionSelect, faInput, imageSelect, bgColorInput, textColorInput, fontFamilyInput, fontSizeInput, borderRadiusInput];
 	for (var i = 0; i < liveInputs.length; i++) {
 		if (liveInputs[i]) {
 			liveInputs[i].addEventListener('input', updatePreview);

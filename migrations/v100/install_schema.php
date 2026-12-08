@@ -50,6 +50,7 @@ class install_schema extends \phpbb\db\migration\migration
 						'bg_color'		=> ['VCHAR:7', ''],
 						'text_color'	=> ['VCHAR:7', '#ffffff'],
 						'font_family'	=> ['VCHAR:100', ''],
+						'font_size'		=> ['USINT', 12],
 						'border_radius'	=> ['VCHAR:20', '20px'],
 						'enabled'		=> ['BOOL', 1],
 					],

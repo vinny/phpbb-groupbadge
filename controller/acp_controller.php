@@ -183,6 +183,7 @@ class acp_controller
 				'BG_COLOR'			=> $resolved_bg,
 				'TEXT_COLOR'		=> $badge ? $badge['text_color'] : '#ffffff',
 				'FONT_FAMILY'		=> $badge ? $badge['font_family'] : '',
+				'FONT_SIZE'			=> $badge ? $badge['font_size'] : 12,
 				'BORDER_RADIUS'		=> $badge ? $badge['border_radius'] : '20px',
 				'U_EDIT'			=> $this->u_action . '&amp;action=edit&amp;group_id=' . $group_id,
 				'U_TOGGLE'			=> $this->u_action . '&amp;action=toggle&amp;group_id=' . $group_id . '&amp;hash=' . generate_link_hash('groupbadge_toggle_' . $group_id),
@@ -225,6 +226,7 @@ class acp_controller
 			'bg_color'			=> ($existing && $existing['bg_color'] !== '') ? $existing['bg_color'] : $group_color,
 			'text_color'		=> $existing ? $existing['text_color'] : '#ffffff',
 			'font_family'		=> $existing ? $existing['font_family'] : '',
+			'font_size'			=> $existing ? (int) $existing['font_size'] : 12,
 			'border_radius'		=> $existing ? $this->extract_border_radius_px($existing['border_radius']) : 20,
 			'enabled'			=> $existing ? $existing['enabled'] : true,
 		];
@@ -247,6 +249,7 @@ class acp_controller
 			$form_data['bg_color'] = trim($this->request->variable('bg_color', $group_color));
 			$form_data['text_color'] = trim($this->request->variable('text_color', '#ffffff'));
 			$form_data['font_family'] = trim($this->request->variable('font_family', ''));
+			$form_data['font_size'] = $this->request->variable('font_size', 12);
 			$form_data['border_radius'] = $this->request->variable('border_radius', 20);
 			$form_data['enabled'] = (bool) $this->request->variable('enabled', 1);
 
@@ -344,6 +347,11 @@ class acp_controller
 				$errors[] = $this->language->lang('ACP_GROUPBADGE_ERROR_FONT_FAMILY');
 			}
 
+			if ($form_data['font_size'] < 9 || $form_data['font_size'] > 20)
+			{
+				$errors[] = $this->language->lang('ACP_GROUPBADGE_ERROR_FONT_SIZE');
+			}
+
 			if ($form_data['border_radius'] < 0 || $form_data['border_radius'] > 100)
 			{
 				$errors[] = $this->language->lang('ACP_GROUPBADGE_ERROR_BORDER_RADIUS');
@@ -359,6 +367,7 @@ class acp_controller
 					'bg_color'		=> $bg_color,
 					'text_color'	=> $form_data['text_color'],
 					'font_family'	=> $form_data['font_family'],
+					'font_size'		=> $form_data['font_size'],
 					'border_radius'	=> $form_data['border_radius'] . 'px',
 					'enabled'		=> $form_data['enabled'],
 				]);
@@ -424,6 +433,7 @@ class acp_controller
 			'TEXT_COLOR'		=> $form_data['text_color'],
 			'FONT_FAMILY'		=> $form_data['font_family'],
 			'FONT_FAMILY_LABEL'	=> $selected_font_label,
+			'FONT_SIZE'			=> $form_data['font_size'],
 			'BORDER_RADIUS'		=> $form_data['border_radius'],
 			'S_ENABLED'			=> $form_data['enabled'],
 			'IMAGES_BASE_URL'	=> $this->root_path . ext::IMAGES_DIR . '/',

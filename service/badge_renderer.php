@@ -19,6 +19,7 @@ class badge_renderer
 {
 	const DEFAULT_BG_COLOR = '#4a5568';
 	const DEFAULT_TEXT_COLOR = '#ffffff';
+	const DEFAULT_FONT_SIZE = 12;
 	const DEFAULT_BORDER_RADIUS = '20px';
 
 	/** @var badge_manager */
@@ -121,10 +122,12 @@ class badge_renderer
 		$text_color = $this->sanitize_hex_color($badge['text_color'], self::DEFAULT_TEXT_COLOR);
 		$border_radius = $this->sanitize_border_radius($badge['border_radius']);
 		$font_family = $this->sanitize_font_family($badge['font_family']);
+		$font_size = $this->sanitize_font_size(isset($badge['font_size']) ? $badge['font_size'] : self::DEFAULT_FONT_SIZE);
 
 		$styles = [
 			'background-color: ' . $bg_color,
 			'color: ' . $text_color,
+			'font-size: ' . $font_size . 'px',
 			'border-radius: ' . $border_radius,
 		];
 
@@ -144,13 +147,14 @@ class badge_renderer
 			$badge_html = '<span class="groupbadge groupbadge-group-' . $group_id . '" style="' . $style_attr . '">'
 				. $text_html
 				. '</span>';
+			$wrap_style = ' style="font-size: ' . $font_size . 'px;"';
 
 			if ($icon_position === 'outside_right')
 			{
-				return '<span class="groupbadge-wrap">' . $badge_html . $icon_html . '</span>';
+				return '<span class="groupbadge-wrap"' . $wrap_style . '>' . $badge_html . $icon_html . '</span>';
 			}
 
-			return '<span class="groupbadge-wrap">' . $icon_html . $badge_html . '</span>';
+			return '<span class="groupbadge-wrap"' . $wrap_style . '>' . $icon_html . $badge_html . '</span>';
 		}
 
 		$inner_html = ($icon_position === 'right') ? ($text_html . $icon_html) : ($icon_html . $text_html);
@@ -261,6 +265,24 @@ class badge_renderer
 		}
 
 		return self::DEFAULT_BORDER_RADIUS;
+	}
+
+	/**
+	* Sanitize a font size value in pixels (9 to 20).
+	*
+	* @param int|string $value
+	* @return int
+	*/
+	protected function sanitize_font_size($value)
+	{
+		$size = (int) $value;
+
+		if ($size >= 9 && $size <= 20)
+		{
+			return $size;
+		}
+
+		return self::DEFAULT_FONT_SIZE;
 	}
 
 	/**

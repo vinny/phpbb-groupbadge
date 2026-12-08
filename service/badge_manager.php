@@ -64,7 +64,7 @@ class badge_manager
 			$badges = [];
 
 			$sql = 'SELECT gb.group_id, gb.badge_text, gb.icon_type, gb.icon_value, gb.icon_position,
-					gb.bg_color, gb.text_color, gb.font_family, gb.border_radius, gb.enabled,
+					gb.bg_color, gb.text_color, gb.font_family, gb.font_size, gb.border_radius, gb.enabled,
 					g.group_colour
 				FROM ' . $this->groupbadge_table . ' gb
 				INNER JOIN ' . GROUPS_TABLE . ' g
@@ -83,6 +83,7 @@ class badge_manager
 					'bg_color'		=> (string) $row['bg_color'],
 					'text_color'	=> (string) $row['text_color'],
 					'font_family'	=> (string) $row['font_family'],
+					'font_size'		=> !empty($row['font_size']) ? (int) $row['font_size'] : 12,
 					'border_radius'	=> (string) $row['border_radius'],
 					'enabled'		=> (bool) $row['enabled'],
 					'group_colour'	=> (string) $row['group_colour'],
@@ -187,6 +188,7 @@ class badge_manager
 			'bg_color'		=> (string) $data['bg_color'],
 			'text_color'	=> (string) $data['text_color'],
 			'font_family'	=> (string) $data['font_family'],
+			'font_size'		=> isset($data['font_size']) ? (int) $data['font_size'] : 12,
 			'border_radius'	=> (string) $data['border_radius'],
 			'enabled'		=> (int) !empty($data['enabled']),
 		];

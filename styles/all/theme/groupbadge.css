@@ -1,8 +1,9 @@
 .groupbadge-wrap {
 	display: inline-flex;
 	align-items: center;
-	gap: 7px;
+	gap: 0.55em;
 	max-width: 100%;
+	font-size: 12px;
 	vertical-align: middle;
 }
 
@@ -10,11 +11,11 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 6px;
-	min-height: 24px;
+	gap: 0.5em;
+	min-height: 2em;
 	max-width: 100%;
 	box-sizing: border-box;
-	padding: 4px 14px;
+	padding: 0.35em 1.15em;
 	font-size: 12px;
 	font-weight: 700;
 	line-height: 1.25;
@@ -31,7 +32,7 @@
 	padding: 0;
 	margin: 0;
 	width: auto;
-	font-size: 13px;
+	font-size: 1.05em;
 	line-height: 1;
 	flex-shrink: 0;
 	color: inherit;
@@ -41,17 +42,17 @@
 	padding: 0;
 	margin: 0;
 	width: auto;
-	font-size: 20px;
+	font-size: 1.65em;
 	line-height: 1;
 	flex-shrink: 0;
 }
 
 .groupbadge .groupbadge-img {
 	display: inline-block;
-	height: 14px;
+	height: 1.15em;
 	width: auto;
-	max-height: 14px;
-	max-width: 24px;
+	max-height: 1.15em;
+	max-width: 2em;
 	object-fit: contain;
 	flex-shrink: 0;
 	vertical-align: middle;
@@ -59,10 +60,10 @@
 
 .groupbadge-wrap .groupbadge-img-outside {
 	display: inline-block;
-	height: 24px;
+	height: 2em;
 	width: auto;
-	max-height: 24px;
-	max-width: 48px;
+	max-height: 2em;
+	max-width: 4em;
 	object-fit: contain;
 	flex-shrink: 0;
 	vertical-align: middle;
@@ -85,52 +86,12 @@
 }
 
 table.table1 span.rank-img .groupbadge {
-	min-height: 20px;
-	padding: 3px 10px;
-	font-size: 11px;
-}
-
-table.table1 span.rank-img .groupbadge-wrap {
-	gap: 5px;
-}
-
-table.table1 span.rank-img .groupbadge-wrap .groupbadge-icon-outside {
-	font-size: 17px;
-}
-
-table.table1 span.rank-img .groupbadge-wrap .groupbadge-img-outside {
-	height: 20px;
-	max-height: 20px;
+	padding: 0.25em 0.9em;
 }
 
 @media (max-width: 700px) {
-	.groupbadge-wrap {
-		gap: 6px;
-	}
-
 	.groupbadge {
-		gap: 5px;
-		min-height: 22px;
-		padding: 3px 11px;
-		font-size: 11px;
-	}
-
-	.groupbadge .groupbadge-icon {
-		font-size: 12px;
-	}
-
-	.groupbadge-wrap .groupbadge-icon-outside {
-		font-size: 18px;
-	}
-
-	.groupbadge .groupbadge-img {
-		height: 12px;
-		max-height: 12px;
-	}
-
-	.groupbadge-wrap .groupbadge-img-outside {
-		height: 22px;
-		max-height: 22px;
+		padding: 0.28em 0.95em;
 	}
 }
 

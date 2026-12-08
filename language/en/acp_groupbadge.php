@@ -67,6 +67,8 @@ $lang = array_merge($lang, [
 	'ACP_GROUPBADGE_FONT_FAMILY'			=> 'Font family',
 	'ACP_GROUPBADGE_FONT_FAMILY_EXPLAIN'	=> 'Select a font for the badge text, or leave it on Board default to inherit the forum font.',
 	'ACP_GROUPBADGE_FONT_DEFAULT'			=> 'Board default',
+	'ACP_GROUPBADGE_FONT_SIZE'				=> 'Font size',
+	'ACP_GROUPBADGE_FONT_SIZE_EXPLAIN'		=> 'Badge text size in pixels (9 to 20).',
 	'ACP_GROUPBADGE_BORDER_RADIUS'			=> 'Border radius',
 	'ACP_GROUPBADGE_BORDER_RADIUS_EXPLAIN'	=> 'Corner roundness in pixels (0 to 100).',
 
@@ -87,5 +89,6 @@ $lang = array_merge($lang, [
 	'ACP_GROUPBADGE_ERROR_BG_COLOR'			=> 'Enter a valid hex background colour (for example, #105289).',
 	'ACP_GROUPBADGE_ERROR_TEXT_COLOR'		=> 'Enter a valid hex text colour (for example, #ffffff).',
 	'ACP_GROUPBADGE_ERROR_FONT_FAMILY'		=> 'Select a valid font family from the list.',
+	'ACP_GROUPBADGE_ERROR_FONT_SIZE'		=> 'Enter a font size between 9 and 20 pixels.',
 	'ACP_GROUPBADGE_ERROR_BORDER_RADIUS'	=> 'Enter a border radius between 0 and 100 pixels.',
 ]);
