@@ -11,11 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Extension metadata (`composer.json`) and GPL-2.0 license (`license.txt`).
 - Extension lifecycle handler (`ext.php`) with phpBB 3.3.0+ / PHP 7.2.0+ checks and automatic creation of `/images/groupbadge/` with `index.htm` on enable.
-- Database migration (`migrations/install_schema.php`) for the `phpbb_groupbadge` table.
+- Database migration (`migrations/v100/install_schema.php`) for the `phpbb_groupbadge` table.
 - Base Symfony configuration (`config/tables.yml` and `config/services.yml`).
 - Initial English ACP language strings (`language/en/info_acp_groupbadge.php`).
 - Project documentation (`README.md` and `CHANGELOG.md`).
-- ACP module registration migration (`migrations/install_acp_module.php`) and module entry files (`acp/groupbadge_info.php`, `acp/groupbadge_module.php`).
+- ACP module registration migration (`migrations/v100/install_acp_module.php`) and module entry files (`acp/groupbadge_info.php`, `acp/groupbadge_module.php`).
 - Badge storage/caching service (`service/badge_manager.php`) and image upload/listing service (`service/image_manager.php`).
 - ACP management controller (`controller/acp_controller.php`) with group listing, badge configuration form, image upload to `/images/groupbadge/`, enable/disable toggle, and badge removal.
 - ACP Twig template, stylesheet, live preview script (`adm/style/acp_groupbadge.*`), and English ACP language strings (`language/en/acp_groupbadge.php`).
@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Event listener (`event/listener.php`) replacing user and group ranks (`core.get_user_rank_after`, `core.get_group_rank_after`) with active default-group badges and handling cache/record cleanup on group updates and deletions.
 - Frontend template event (`styles/all/template/event/overall_header_head_append.html`) loading the badge stylesheet across all styles.
 - Scoped, responsive badge stylesheet (`styles/all/theme/groupbadge.css`) with Font Awesome and local image icon support.
-- Icon position option (`icon_position` via `migrations/v100_add_icon_position.php`) supporting inside left, inside right, outside left, and outside right of the badge.
+- Icon position option (`icon_position`) supporting inside left, inside right, outside left, and outside right of the badge.
 
 ### Changed
 

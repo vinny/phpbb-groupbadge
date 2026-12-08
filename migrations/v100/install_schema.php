@@ -8,7 +8,7 @@
 *
 */
 
-namespace vinny\groupbadge\migrations;
+namespace vinny\groupbadge\migrations\v100;
 
 /**
 * Database schema migration for Group Badge.
@@ -46,6 +46,7 @@ class install_schema extends \phpbb\db\migration\migration
 						'badge_text'	=> ['VCHAR_UNI:100', ''],
 						'icon_type'		=> ['VCHAR:10', 'fa'],
 						'icon_value'	=> ['VCHAR:255', ''],
+						'icon_position'	=> ['VCHAR:20', 'left'],
 						'bg_color'		=> ['VCHAR:7', ''],
 						'text_color'	=> ['VCHAR:7', '#ffffff'],
 						'font_family'	=> ['VCHAR:100', ''],

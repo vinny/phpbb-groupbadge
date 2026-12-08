@@ -8,7 +8,7 @@
 *
 */
 
-namespace vinny\groupbadge\migrations;
+namespace vinny\groupbadge\migrations\v100;
 
 /**
 * ACP module installation migration for Group Badge.
@@ -21,7 +21,7 @@ class install_acp_module extends \phpbb\db\migration\migration
 	public static function depends_on()
 	{
 		return [
-			'\vinny\groupbadge\migrations\install_schema',
+			'\vinny\groupbadge\migrations\v100\install_schema',
 		];
 	}
 
