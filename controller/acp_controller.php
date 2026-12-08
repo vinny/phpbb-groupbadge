@@ -101,6 +101,8 @@ class acp_controller
 		$this->badge_manager = $badge_manager;
 		$this->image_manager = $image_manager;
 		$this->root_path = $root_path;
+
+		$this->language->add_lang('posting');
 	}
 
 	/**
@@ -300,13 +302,13 @@ class acp_controller
 							$icon_value = $uploaded_name;
 							$form_data['icon_value_image'] = $uploaded_name;
 						}
-						catch (\phpbb\exception\runtime_exception $e)
-						{
-							$errors[] = $this->language->lang($e->getMessage());
-						}
 						catch (\phpbb\filesystem\exception\filesystem_exception $e)
 						{
 							$errors[] = $this->language->lang('ACP_GROUPBADGE_ERROR_UPLOAD_DIR');
+						}
+						catch (\phpbb\exception\runtime_exception $e)
+						{
+							$errors[] = $this->language->lang($e->getMessage());
 						}
 					}
 				}

@@ -89,7 +89,7 @@ class image_manager
 		$file = $this->files_upload->handle_upload('files.types.form', $form_name);
 		$file->clean_filename('unique_ext');
 
-		if (!$file->move_file(ext::IMAGES_DIR))
+		if (empty($file->error) && !$file->move_file(ext::IMAGES_DIR))
 		{
 			$file->set_error('FILE_MOVE_UNSUCCESSFUL');
 		}

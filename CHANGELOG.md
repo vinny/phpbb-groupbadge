@@ -38,3 +38,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed asymmetric horizontal spacing inside badges by hiding empty icon wrappers in the ACP live preview and resetting prosilver `.icon` padding/fixed width inside badges.
+- Fixed upload error translation in the ACP by loading phpBB’s `posting` language file and ordering `filesystem_exception` before `runtime_exception`.
