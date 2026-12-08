@@ -199,7 +199,7 @@ class badge_manager
 		{
 			$sql = 'UPDATE ' . $this->groupbadge_table . '
 				SET ' . $this->db->sql_build_array('UPDATE', $sql_ary) . '
-				WHERE group_id = ' . $group_id;
+				WHERE group_id = ' . (int) $group_id;
 			$this->db->sql_query($sql);
 		}
 		else

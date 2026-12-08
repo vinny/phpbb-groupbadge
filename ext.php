@@ -18,6 +18,7 @@ use phpbb\filesystem\exception\filesystem_exception;
 class ext extends \phpbb\extension\base
 {
 	const PHPBB_MIN_VERSION = '3.3.0';
+	const PHPBB_MAX_VERSION = '4.0.0-dev';
 	const PHP_MIN_VERSION = '7.2.0';
 	const IMAGES_DIR = 'images/vinny_groupbadge';
 
@@ -28,9 +29,8 @@ class ext extends \phpbb\extension\base
 	*/
 	public function is_enableable()
 	{
-		$config = $this->container->get('config');
-
-		return phpbb_version_compare($config['version'], self::PHPBB_MIN_VERSION, '>=')
+		return phpbb_version_compare(PHPBB_VERSION, self::PHPBB_MIN_VERSION, '>=')
+			&& phpbb_version_compare(PHPBB_VERSION, self::PHPBB_MAX_VERSION, '<')
 			&& version_compare(PHP_VERSION, self::PHP_MIN_VERSION, '>=');
 	}
 
