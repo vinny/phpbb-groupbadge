@@ -1,8 +1,8 @@
 (function($) {
 	'use strict';
 
-	if (typeof phpbb !== 'undefined' && typeof phpbb.add_ajax_callback === 'function') {
-		phpbb.add_ajax_callback('groupbadge_toggle', function(res) {
+	if (typeof phpbb !== 'undefined' && typeof phpbb.addAjaxCallback === 'function') {
+		phpbb.addAjaxCallback('groupbadge_toggle', function(res) {
 			if (!res || !res.success) {
 				return;
 			}
@@ -31,7 +31,7 @@
 			}
 		});
 
-		phpbb.add_ajax_callback('groupbadge_delete', function(res) {
+		phpbb.addAjaxCallback('groupbadge_delete', function(res) {
 			if (!res || !res.SUCCESS) {
 				return;
 			}
