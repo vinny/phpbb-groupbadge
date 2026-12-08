@@ -67,6 +67,18 @@
 	cursor: pointer;
 }
 
+fieldset dl.groupbadge-acp-font-row {
+	position: relative;
+	z-index: 10;
+	overflow: visible;
+}
+
+fieldset dl.groupbadge-acp-font-row::after {
+	content: '';
+	display: table;
+	clear: both;
+}
+
 .groupbadge-acp-font-picker {
 	position: relative;
 	display: inline-block;
