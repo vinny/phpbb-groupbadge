@@ -74,19 +74,24 @@
 		if (previewIcon && iconTypeSelect) {
 			previewIcon.textContent = '';
 			var iconType = iconTypeSelect.value;
+			var hasIcon = false;
 
 			if (iconType === 'fa' && faInput && faInput.value.trim() !== '') {
 				var iconEl = document.createElement('i');
-				iconEl.className = 'icon ' + faInput.value.trim() + ' fa-fw';
+				iconEl.className = 'icon ' + faInput.value.trim();
 				iconEl.setAttribute('aria-hidden', 'true');
 				previewIcon.appendChild(iconEl);
+				hasIcon = true;
 			} else if (iconType === 'image' && imageSelect && imageSelect.value !== '') {
 				var imgEl = document.createElement('img');
 				imgEl.src = imagesBase + imageSelect.value;
 				imgEl.alt = '';
 				imgEl.className = 'groupbadge-acp-img';
 				previewIcon.appendChild(imgEl);
+				hasIcon = true;
 			}
+
+			previewIcon.classList.toggle('groupbadge-acp-hidden', !hasIcon);
 		}
 	}
 

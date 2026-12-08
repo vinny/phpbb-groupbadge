@@ -24,13 +24,7 @@
 			data-images-base="{{ IMAGES_BASE_URL }}">
 			<span id="groupbadge-live-preview" class="groupbadge-acp-badge"
 				style="background-color: {{ S_USE_GROUP_COLOR ? GROUP_COLOR : BG_COLOR }}; color: {{ TEXT_COLOR }}; border-radius: {{ BORDER_RADIUS }}px;{% if FONT_FAMILY %} font-family: {{ FONT_FAMILY }};{% endif %}">
-				<span id="groupbadge-preview-icon" class="groupbadge-acp-icon">
-					{% if ICON_TYPE == 'fa' and ICON_VALUE_FA %}
-						<i class="icon {{ ICON_VALUE_FA }} fa-fw" aria-hidden="true"></i>
-					{% elseif ICON_TYPE == 'image' and ICON_IMAGE_URL %}
-						<img src="{{ ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">
-					{% endif %}
-				</span>
+				<span id="groupbadge-preview-icon" class="groupbadge-acp-icon{% if (ICON_TYPE == 'fa' and ICON_VALUE_FA) or (ICON_TYPE == 'image' and ICON_IMAGE_URL) %}{% else %} groupbadge-acp-hidden{% endif %}">{% if ICON_TYPE == 'fa' and ICON_VALUE_FA %}<i class="icon {{ ICON_VALUE_FA }}" aria-hidden="true"></i>{% elseif ICON_TYPE == 'image' and ICON_IMAGE_URL %}<img src="{{ ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">{% endif %}</span>
 				<span id="groupbadge-preview-text">{{ BADGE_TEXT ?: GROUP_NAME }}</span>
 			</span>
 		</div>
@@ -164,7 +158,7 @@
 							<span class="groupbadge-acp-badge"
 								style="background-color: {{ group.BG_COLOR }}; color: {{ group.TEXT_COLOR }}; border-radius: {{ group.BORDER_RADIUS }};{% if group.FONT_FAMILY %} font-family: {{ group.FONT_FAMILY }};{% endif %}">
 								{% if group.ICON_TYPE == 'fa' and group.ICON_VALUE %}
-									<i class="icon {{ group.ICON_VALUE }} fa-fw" aria-hidden="true"></i>
+									<i class="icon {{ group.ICON_VALUE }}" aria-hidden="true"></i>
 								{% elseif group.ICON_TYPE == 'image' and group.ICON_IMAGE_URL %}
 									<img src="{{ group.ICON_IMAGE_URL }}" alt="" class="groupbadge-acp-img">
 								{% endif %}

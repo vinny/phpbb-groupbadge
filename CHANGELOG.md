@@ -29,3 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Simplified ACP color fields to show only the native color picker button (without separate hex text inputs).
 - Changed the ACP border radius field to a numeric input (`0`–`100`) with a static `px` suffix.
 - Allowed selecting server-uploaded `.svg` files under **Existing image** while keeping web uploads restricted to GIF, JPG, PNG, and WebP.
+
+### Fixed
+
+- Fixed asymmetric horizontal spacing inside badges by hiding empty icon wrappers in the ACP live preview and resetting prosilver `.icon` padding/fixed width inside badges.

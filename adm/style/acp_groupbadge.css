@@ -21,17 +21,30 @@
 .groupbadge-acp-badge {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	gap: 5px;
 	padding: 3px 10px;
 	font-size: 11px;
 	font-weight: 700;
 	line-height: 1.4;
+	text-align: center;
 	vertical-align: middle;
 }
 
 .groupbadge-acp-icon {
 	display: inline-flex;
 	align-items: center;
+}
+
+.groupbadge-acp-icon:empty {
+	display: none;
+}
+
+.groupbadge-acp-badge .icon {
+	padding: 0;
+	margin: 0;
+	width: auto;
+	line-height: 1;
 }
 
 .groupbadge-acp-img {

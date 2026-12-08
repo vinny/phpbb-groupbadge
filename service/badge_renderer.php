@@ -159,7 +159,7 @@ class badge_renderer
 
 			if ($fa_classes !== '')
 			{
-				return '<i class="icon ' . htmlspecialchars($fa_classes, ENT_QUOTES, 'UTF-8') . ' fa-fw groupbadge-icon" aria-hidden="true"></i>';
+				return '<i class="icon ' . htmlspecialchars($fa_classes, ENT_QUOTES, 'UTF-8') . ' groupbadge-icon" aria-hidden="true"></i>';
 			}
 		}
 		else if ($icon_type === 'image' && $icon_value !== '' && $this->image_manager->is_valid_filename($icon_value))
