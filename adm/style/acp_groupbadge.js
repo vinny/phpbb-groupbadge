@@ -91,7 +91,7 @@
 			var imgEl = document.createElement('img');
 			imgEl.src = imagesBase + imageSelect.value;
 			imgEl.alt = '';
-			imgEl.className = 'groupbadge-acp-img';
+			imgEl.className = isOutside ? 'groupbadge-acp-img-outside' : 'groupbadge-acp-img';
 			imgEl.setAttribute('data-preview-icon', '1');
 			return imgEl;
 		}

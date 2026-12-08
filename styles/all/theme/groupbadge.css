@@ -1,7 +1,7 @@
 .groupbadge-wrap {
 	display: inline-flex;
 	align-items: center;
-	gap: 5px;
+	gap: 7px;
 	max-width: 100%;
 	vertical-align: middle;
 }
@@ -10,13 +10,15 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 5px;
+	gap: 6px;
+	min-height: 24px;
 	max-width: 100%;
 	box-sizing: border-box;
-	padding: 3px 10px;
-	font-size: 11px;
+	padding: 4px 14px;
+	font-size: 12px;
 	font-weight: 700;
-	line-height: 1.4;
+	line-height: 1.25;
+	letter-spacing: 0.01em;
 	text-align: center;
 	vertical-align: middle;
 	text-decoration: none;
@@ -25,44 +27,57 @@
 	text-overflow: ellipsis;
 }
 
-.groupbadge .groupbadge-icon,
-.groupbadge-wrap .groupbadge-icon-outside {
+.groupbadge .groupbadge-icon {
 	padding: 0;
 	margin: 0;
 	width: auto;
-	font-size: 12px;
+	font-size: 13px;
 	line-height: 1;
 	flex-shrink: 0;
-}
-
-.groupbadge .groupbadge-icon {
 	color: inherit;
 }
 
 .groupbadge-wrap .groupbadge-icon-outside {
-	font-size: 13px;
+	padding: 0;
+	margin: 0;
+	width: auto;
+	font-size: 20px;
+	line-height: 1;
+	flex-shrink: 0;
 }
 
-.groupbadge .groupbadge-img,
+.groupbadge .groupbadge-img {
+	display: inline-block;
+	height: 14px;
+	width: auto;
+	max-height: 14px;
+	max-width: 24px;
+	object-fit: contain;
+	flex-shrink: 0;
+	vertical-align: middle;
+}
+
 .groupbadge-wrap .groupbadge-img-outside {
 	display: inline-block;
-	width: 14px;
-	height: 14px;
-	max-width: 14px;
-	max-height: 14px;
+	height: 24px;
+	width: auto;
+	max-height: 24px;
+	max-width: 48px;
 	object-fit: contain;
 	flex-shrink: 0;
 	vertical-align: middle;
 }
 
 .groupbadge .groupbadge-text {
+	padding: 0;
+	margin: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
 .postprofile dd.profile-rank .groupbadge,
 .postprofile dd.profile-rank .groupbadge-wrap {
-	margin-top: 2px;
+	margin-top: 4px;
 }
 
 .postprofile dd.profile-rank .groupbadge-wrap .groupbadge {
@@ -70,32 +85,52 @@
 }
 
 table.table1 span.rank-img .groupbadge {
-	padding: 2px 8px;
-	font-size: 10px;
+	min-height: 20px;
+	padding: 3px 10px;
+	font-size: 11px;
+}
+
+table.table1 span.rank-img .groupbadge-wrap {
+	gap: 5px;
+}
+
+table.table1 span.rank-img .groupbadge-wrap .groupbadge-icon-outside {
+	font-size: 17px;
+}
+
+table.table1 span.rank-img .groupbadge-wrap .groupbadge-img-outside {
+	height: 20px;
+	max-height: 20px;
 }
 
 @media (max-width: 700px) {
 	.groupbadge-wrap {
-		gap: 4px;
+		gap: 6px;
 	}
 
 	.groupbadge {
-		gap: 4px;
-		padding: 2px 8px;
-		font-size: 10px;
-	}
-
-	.groupbadge .groupbadge-icon,
-	.groupbadge-wrap .groupbadge-icon-outside {
+		gap: 5px;
+		min-height: 22px;
+		padding: 3px 11px;
 		font-size: 11px;
 	}
 
-	.groupbadge .groupbadge-img,
-	.groupbadge-wrap .groupbadge-img-outside {
-		width: 12px;
+	.groupbadge .groupbadge-icon {
+		font-size: 12px;
+	}
+
+	.groupbadge-wrap .groupbadge-icon-outside {
+		font-size: 18px;
+	}
+
+	.groupbadge .groupbadge-img {
 		height: 12px;
-		max-width: 12px;
 		max-height: 12px;
+	}
+
+	.groupbadge-wrap .groupbadge-img-outside {
+		height: 22px;
+		max-height: 22px;
 	}
 }
 

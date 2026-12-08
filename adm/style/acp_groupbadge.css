@@ -21,7 +21,7 @@
 .groupbadge-acp-wrap {
 	display: inline-flex;
 	align-items: center;
-	gap: 5px;
+	gap: 7px;
 	vertical-align: middle;
 }
 
@@ -29,11 +29,14 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 5px;
-	padding: 3px 10px;
-	font-size: 11px;
+	gap: 6px;
+	min-height: 24px;
+	box-sizing: border-box;
+	padding: 4px 14px;
+	font-size: 12px;
 	font-weight: 700;
-	line-height: 1.4;
+	line-height: 1.25;
+	letter-spacing: 0.01em;
 	text-align: center;
 	vertical-align: middle;
 }
@@ -47,14 +50,33 @@
 	flex-shrink: 0;
 }
 
-.groupbadge-acp-icon-outside {
+.groupbadge-acp-badge .icon {
 	font-size: 13px;
 }
 
+.groupbadge-acp-icon-outside {
+	font-size: 20px;
+}
+
 .groupbadge-acp-img {
-	width: 14px;
+	display: inline-block;
 	height: 14px;
+	width: auto;
+	max-height: 14px;
+	max-width: 24px;
 	object-fit: contain;
+	flex-shrink: 0;
+	vertical-align: middle;
+}
+
+.groupbadge-acp-img-outside {
+	display: inline-block;
+	height: 24px;
+	width: auto;
+	max-height: 24px;
+	max-width: 48px;
+	object-fit: contain;
+	flex-shrink: 0;
 	vertical-align: middle;
 }
 
